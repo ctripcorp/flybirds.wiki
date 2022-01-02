@@ -15,3 +15,4 @@
 * 提供html报告
 
 ### 基于BDD模式的测试用例
+![BDD](images/feature.png)
