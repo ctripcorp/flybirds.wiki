@@ -66,11 +66,11 @@ flybirds create
 为了帮助使用，项目创建时，还会在test目录下生成演示features，后续可自行删除
 
 3. 运行测试，默认运行features目录下所有文件
-> 请确保配置的测试设备能够正常连接并下载安装测试应用包，[更多细节](https://github.com/ctripcorp/flybirds/blob/main/README.md)
 
 ```bash
 flybirds run 
 ```
+> 请确保配置的测试设备能够正常连接并下载安装测试应用包：[设备常见问题](https://github.com/ctripcorp/flybirds/blob/main/README.md)
 
 最终会得到类似如下的测试报告，对于失败用例，配置中`failRerun`为"true"时会自动重试失败的case
 ![report](images/report.png)
