@@ -15,4 +15,10 @@
 * 提供html报告
 
 ### 基于BDD模式的测试用例
+* 使用flybirds，基于BDD-UI-Testing 的中文测试用例
 ![featureCN](images/feature_zhCN.png)
+
+* 使用flybirds，基于BDD-UI-Testing 的英文测试用例
+![feature_en](images/feature_en.png)
+
+- 
