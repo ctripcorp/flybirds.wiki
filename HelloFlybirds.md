@@ -69,7 +69,7 @@ flybirds create
 
 ### 项目中提供了丰富的配置项,可参考[帮助文档](https://github.com/ctripcorp/flybirds/blob/main/docs/demoproject_zhCN.md)进行配置
 
-![configimg](images/config.png)
+![configimg](images/confignew.png)
 
 3. 运行测试，默认运行features目录下所有文件
 
