@@ -3,6 +3,8 @@
 * 基于Behave，实现BDD中“自然语言测试用例文档”和“自动化测试代码”关联需要用到支持BDD工具。
 * 基于Airtest，实现BDD中“测试用例能在自动化测试平台上执行”需要用到UI自动化测试框架。
 
+![architecture]](images/architecture.png)
+
 ## 特性
 
 使用**Flybird**你能够完成大部分的手机端自动化操作，以下是一些帮助入门的特性描述：
@@ -43,7 +45,7 @@
 | **启动APP []**      | 启动APP |
 |   -----  | ----- |
 
-### 看到这里，你可能希望了解下安装使用的具体步骤
+### 接下来，了解下安装使用的具体步骤
 
 1. 使用`pip`安装flybirds框架，过程中会自动安装所需的 [依赖包](https://github.com/ctripcorp/flybirds/blob/main/docs/relate_zhCN.md)
 
@@ -55,22 +57,26 @@ pip install flybirds
 ```bash
 flybirds create 
 ```
-
-创建过程中会提示输入以下信息
-- 项目名称
-- 测试平台：Android / iOS
-- 测试设备名称（ 可跳过，后续可在config中配置`deviceId`节点 ）
-- webDriverAgent的**BundleID**（ 可跳过，ios设备连接使用，后续可在config中配置`webDriverAgent`节点 ）
-- APP测试包名称（可跳过，默认为ctrip演示包，后续可在config中配置`packageName`节点）
+![clicreate](images/clicreate.png)
 
 为了帮助使用，项目创建时，还会在test目录下生成演示features，后续可自行删除
+
+**项目结构**
+- config：配置文件
+- features：测试用例feature文件
+- pscript：自定义的扩展脚本
+- report：测试报告
+
+### 项目中提供了丰富的配置项,可参考[帮助文档](https://github.com/ctripcorp/flybirds/blob/main/docs/demoproject_zhCN.md)进行配置
+
+![config](images/config.png)
 
 3. 运行测试，默认运行features目录下所有文件
 
 ```bash
 flybirds run 
 ```
-> 请确保配置的测试设备能够正常连接并下载安装测试应用包：[设备常见问题](https://github.com/ctripcorp/flybirds/blob/main/README.md)
+> 运行前，请确保配置的测试设备能够正常连接并下载安装测试应用包：[设备常见问题](https://github.com/ctripcorp/flybirds/blob/main/README.md)
 
-最终会得到类似如下的测试报告，对于失败用例，配置中`failRerun`为"true"时会自动重试失败的case
+最终会得到类似如下的测试报告，对于失败用例，配置项`failRerun`为"true"时会自动重跑失败的case
 ![report](images/report.png)
