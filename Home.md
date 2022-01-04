@@ -4,4 +4,4 @@ Welcome to the flybirds wiki!
 
 2. [什么是BDD](什么是BDD)
 
-3. [Hello, Flybirds!](HelloFlybirds)
+3. [Hello, Flybirds](HelloFlybirds)
