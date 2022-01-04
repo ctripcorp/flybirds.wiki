@@ -69,7 +69,7 @@ flybirds create
 
 ### 项目中提供了丰富的配置项,可参考[帮助文档](https://github.com/ctripcorp/flybirds/blob/main/docs/demoproject_zhCN.md)进行配置
 
-![config](images/config.png)
+![configimg](images/config.png)
 
 3. 运行测试，默认运行features目录下所有文件
 
@@ -80,3 +80,4 @@ flybirds run
 
 最终会得到类似如下的测试报告，对于失败用例，配置项`failRerun`为"true"时会自动重跑失败的case
 ![report](images/report.png)
+
