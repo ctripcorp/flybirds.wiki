@@ -67,7 +67,7 @@ flybirds create
 - pscript：自定义的扩展脚本
 - report：测试报告
 
-### 项目中提供了丰富的配置项,可参考[帮助文档](https://github.com/ctripcorp/flybirds/blob/main/docs/demoproject_zhCN.md)进行配置
+**提供了丰富的配置项,可参考[帮助文档](https://github.com/ctripcorp/flybirds/blob/main/docs/demoproject_zhCN.md)进行配置**
 
 ![configimg](images/confignew.png)
 
