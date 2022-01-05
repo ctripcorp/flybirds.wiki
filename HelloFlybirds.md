@@ -60,7 +60,7 @@ flybirds create
 ```
 ![clicreate](images/clicreate.png)
 
-为了帮助使用，项目创建时，还会在test目录下生成演示features，后续可自行删除
+为了帮助使用，项目创建时，还会在test目录下生成演示features，方便用户参考编写用例。
 
 **项目结构**
 - config：配置文件
