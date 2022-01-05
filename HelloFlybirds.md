@@ -17,13 +17,13 @@
 * 提供html报告
 
 ### 基于BDD模式的测试用例
-* 使用flybirds，基于BDD-UI-Testing 的中文测试用例
+* 中文测试用例
 ![featureCN](images/feature_zhCN.png)
 
-* 使用flybirds，基于BDD-UI-Testing 的英文测试用例
+* 英文测试用例
 ![feature_en](images/feature_en.png)
 
-### Flybirds提供了常用的语句模板,方便开箱即用
+### 提供了常用的语句模板,方便开箱即用
 > 以下是部分模版，[更多模版](https://github.com/ctripcorp/flybirds/blob/main/docs/casedsl_zhCN.md)
 
 |  语句模板	  | 语义  |
@@ -76,7 +76,7 @@ flybirds create
 ```bash
 flybirds run 
 ```
-> 运行前，请确保配置的测试设备能够正常连接并下载安装测试应用包：[设备常见问题](https://github.com/ctripcorp/flybirds/blob/main/README.md)
+> 运行前，请确保配置的测试设备能够正常连接并下载安装测试应用包：[设备连接常见问题](https://github.com/ctripcorp/flybirds/blob/main/README.md)
 
 最终会得到类似如下的测试报告，对于失败用例，配置项`failRerun`为"true"时会自动重跑失败的case
 ![report](images/report.png)
