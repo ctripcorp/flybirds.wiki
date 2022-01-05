@@ -47,12 +47,12 @@
 
 ### 接下来，了解下安装使用的具体步骤
 
-1. 使用`pip`安装flybirds框架，过程中会自动安装所需的 [依赖包](https://github.com/ctripcorp/flybirds/blob/main/docs/relate_zhCN.md)
+1. **使用`pip`安装flybirds框架，过程中会自动安装所需的 [依赖包](https://github.com/ctripcorp/flybirds/blob/main/docs/relate_zhCN.md)**
 
 ```bash
 pip install flybirds
 ```
-2. 使用脚手架创建项目
+2. **使用脚手架创建项目**
 
 ```bash
 flybirds create 
@@ -67,11 +67,11 @@ flybirds create
 - pscript：自定义的扩展脚本
 - report：测试报告
 
-### 项目中提供了丰富的配置项,可参考[帮助文档](https://github.com/ctripcorp/flybirds/blob/main/docs/demoproject_zhCN.md)进行配置
+**提供了丰富的配置项,可参考[帮助文档](https://github.com/ctripcorp/flybirds/blob/main/docs/demoproject_zhCN.md)进行配置**
 
 ![configimg](images/confignew.png)
 
-3. 运行测试，默认运行features目录下所有文件
+3. **运行测试，默认运行features目录下所有文件**
 
 ```bash
 flybirds run 
