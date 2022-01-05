@@ -2,7 +2,7 @@
 
 * 基于Behave，实现BDD中“自然语言测试用例文档”和“自动化测试代码”关联需要用到支持BDD工具。
 * 基于Airtest，实现BDD中“测试用例能在自动化测试平台上执行”需要用到UI自动化测试框架。
-* 基于cucumber-html-reporter，实现可视化的测试报告
+* 基于multiple-cucumber-html-reporter，实现可视化的测试报告
 
 ![architecture](images/architecture.png)
 
