@@ -71,13 +71,13 @@ features/steps/steps.py
 
 文件中的任何位置都允许使用注释行。
 
-**功能**是被测试功能的一些合理的描述性标题，由场景组成。他们可以选择有一个描述、一个背景和一组标签。
+**功能(Feature)**是被测试功能的一些合理的描述性标题，由场景组成。他们可以选择有一个描述、一个背景和一组标签。
 
-**背景**由一系列类似于场景的步骤组成。它允许您向功能的场景添加一些上下文。后台在此功能的每个场景之前执行。
+**背景(Background)**由一系列类似于场景的步骤组成。它允许您向功能的场景添加一些上下文。后台在此功能的每个场景之前执行。
 
-**场景**标题应该是被测试场景的合理描述性标题，由一系列给定条件的步骤组成
+**场景(Senario)**标题应该是被测试场景的合理描述性标题，由一系列给定条件的步骤组成
 
-**场景大纲**包含功能的详细描述，可以有一组预期条件和结果来配合您的场景步骤
+**场景大纲(Senario Outline)**包含功能的详细描述，可以有一组预期条件和结果来配合您的场景步骤
 
 以下是中文feature例子
 ![featureCN](images/feature_zhCN.png)
@@ -150,45 +150,67 @@ flybirds run -T tag1,tag2
 flybirds run -T -tag
 ```
 
-### 测试报告(report)
-> 测试报告包含汇总Summary和功能(feature)、场景(senario)的执行结果，对于失败的场景(senario)，报告中会展示当时的屏幕图像和视频, 下面是一个例子。
-![report](images/report.png)
+## 运行前准备
+
+1. 请确保配置的测试设备能够正常连接
+    - Android: 执行命令 `adb devices` , 检查设备列表中是否包含测试设备
+    - iOS：以`tidevice`库举例，执行命令 `tidevice list`，检查设备列表中是否包含测试设备  
+
+    [Android设备连接 Q&A](https://airtest.doc.io.netease.com/IDEdocs/device_connection/2_android_faq/)
+   - 请先安装手机对应品牌的官方驱动，确保能使用电脑对手机进行USB调试
+   - 确保已经打开了手机中的"开发者选项"，并且打开"开发者选项"内的"允许USB调试"
+   - 部分手机需要打开"允许模拟位置"、"允许通过USB安装应用"
+   - 关闭电脑上已经安装的手机助手软件，能避免绝大多数问题，请务必在任务管理器中手工结束手机助手进程
+   
+   [iOS设备连接 Q&A](https://airtest.doc.io.netease.com/IDEdocs/device_connection/4_ios_connection/)
+   - 请先准备一台macOS ，使用xcode部署 iOS-Tagent 成功后，能够在mac或windows机器上连接到iOS手机。请点击[链接](https://github.com/AirtestProject/IOS-Tagent)下载项目代码到本地进行部署。
+   - mac 环境通过 Homebrew 安装iproxy `brew install libimobiledevice`
+   - windows 环境安装[itunes](https://support.apple.com/downloads/itunes)
 
 
-## 进阶使用
+2. 下载安装测试包
+    - Android：框架会通过`config`中配置的`packagePath`自动下载测试包并安装（请确保手机已经打开”允许安装未知来源“ ）。也可手动下载安装：[下载地址](https://download2.ctrip.com/html5/Ctrip_V8.43.0_SIT4-100053_Product_9725895.apk)
+    - iOS:
+       1. 请手动下载演示APP进行安装：[下载地址](https://download2.ctrip.com/html5/Ctrip_V8.43.0_SIT4-092310_Product_9725506.ipa)
+       2. 开启wdaproxy： ```shell tidevice --udid 
+       $udid wdaproxy -B $web_driver_angnt_bundle_id -p $port```
 
-### 运行参数
+## 运行
 
 可以在终端输入以下内容来查看**flybirds**运行项目时支持的操作
 ```bash
 flybirds run --help
 ```
+- **run**
 
-- **--path, -P    TEXT(可选)**
+  执行features目录下所有的feature文件
 
-指定需要执行的feature集合，可以是目录，也可以指定到具体feature文件，默认是 ‘**features**’ 目录.
 
-示例:
+- **--path, -P**
 
-```bash
-flybirds run -P ./features/test/demo.feature
-```
-- **--tag, -T    TEXT(可选)**
+  指定需要执行的feature集合，可以是目录，也可以指定到具体feature文件，默认是 ‘**features**’ 目录.
 
-运行有特定tag的场景，多个用逗号隔开，‘-’开头表示不运行包含此tag的场景
-```bash
-flybirds run -T tag1,tag2,-tag3,tag4
-```
-- **--format, -F    TEXT(可选)**
+  示例:
 
-指定生成测试结果的格式，默认是 json. 
+  ```bash
+  flybirds run -P ./features/test/demo.feature
+  ```
+- **--tag, -T**
 
-示例:
+  运行有特定tag的场景，多个用逗号隔开，‘-’开头表示不运行包含此tag的场景
+  ```bash
+  flybirds run -T tag1,tag2,-tag3,tag4
+  ```
+- **--format, -F**
 
-```bash
-#默认
-flybirds run --format=json
-```
+  指定生成测试结果的格式，默认是 json. 
+
+  示例:
+
+  ```bash
+  #默认
+  flybirds run --format=json
+  ```
 
 ### 配置参数
 **提供了丰富的配置项,可参考[帮助文档](https://github.com/ctripcorp/flybirds/blob/main/docs/demoproject_zhCN.md)进行配置**
@@ -199,7 +221,12 @@ flybirds run --format=json
 
 ![configimg](images/confignew.png)
 
-### 自定义语句
+## 报告(report)
+> 测试报告包含汇总Summary和功能(feature)、场景(senario)的执行结果，对于失败的场景(senario)，报告中会展示当时的屏幕图像和视频, 下面是一个例子。
+![report](images/report.png)
+
+
+## 自定义语句
 
 在编写Feature的过程中，可能会遇到提供的公共语句不能满足自身项目的需求，需要自定义语句。比如：需要对接某个内部工具API，此时需要用到自定义语句功能。
 
@@ -216,7 +243,7 @@ flybirds run --format=json
 对于团队内部通用的自定义功能，可以考虑创建一个extend package，flybirds支持动态加载，package命名包含“-flybirds-plugin”即可。
 
 
-### 自定义扩展
+## 自定义扩展
 
 理论上BDD-UI-Testing 可以适用在所有端，比如：APP、Web、小程序。
 
@@ -240,7 +267,7 @@ flybirds run --format=json
   >  "path"为你的本地路径，"ns"为你的包名,注意包名要唯一,不可和其他地方有冲突
 
 
-### 怎样支持其他自然语言
+## 其他自然语言支持
 
 flybirds可以支持40几种语言，在以下文件中增加公共方法的语言配置即可。
 ```
@@ -274,4 +301,4 @@ cp -R reports $WORKSPACE
 * 支持邮箱：flybirds_support@trip.com
 
 ## 最后
-到这里，介绍就结束了，非常感谢你的耐心阅读。开源不易，你的[**Star和建议**](https://github.com/ctripcorp/flybirds)是对我们最大的支持和鼓励。我们会根据大家的反馈对项目进行迭代，努力为社区提供更好的产品。
+到这里，介绍就结束了，非常感谢你的耐心阅读。开源不易，你的[**Star和建议**](https://github.com/ctripcorp/flybirds)是对我们最大的支持和鼓励。后续我们会根据大家的反馈进行持续迭代，努力为社区提供更好的产品。
