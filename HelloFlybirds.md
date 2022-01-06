@@ -262,7 +262,7 @@ flybirds run --help
      "app": {
         "path": "local_path/app.py",
         "ns": "demo.test"
-      }`
+      }
   ```
   >  "path"为你的本地路径，"ns"为你的包名,注意包名要唯一,不可和其他地方有冲突
 
@@ -278,7 +278,7 @@ flybirds/core/dsl/globalization/i18n.py
 ![lang](images/lang_extend.png)
 
 ## 持续集成
-flybirds cli提供的命令行执行模式，可以非常方便加入各种持续集成工具.
+cli提供的命令行执行模式，可以非常方便加入各种持续集成工具.
 
 以Jenkins为例：
 ```bash
