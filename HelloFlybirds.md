@@ -215,7 +215,7 @@ flybirds run --help
   flybirds run --format=json
   ```
 
-### 配置参数
+## 配置参数
 **提供了丰富的配置项,可参考[帮助文档](https://github.com/ctripcorp/flybirds/blob/main/docs/demoproject_zhCN.md)进行配置**
 
 必须配置项：deviceId packageName。
