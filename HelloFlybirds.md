@@ -17,15 +17,77 @@
 * 提供cli脚手架，快速搭建项目
 * 提供html报告
 
-### 基于BDD模式的测试用例
-* 中文测试用例
+## 环境搭建
+
+1. **使用`pip`安装flybirds框架，过程中会自动安装所需的 [依赖包](https://github.com/ctripcorp/flybirds/blob/main/docs/relate_zhCN.md)**
+
+```bash
+pip install flybirds
+```
+2. **使用脚手架创建项目**
+
+```bash
+flybirds create 
+```
+![clicreate](images/clicreate.png)
+
+
+## 快速上手
+
+**项目结构**
+- config：配置文件
+- features：测试用例feature文件
+- pscript：自定义扩展
+- report：测试报告
+
+### features目录
+> 为了帮助使用，项目创建时，会生成中英文Android、iOS演示feature，方便用户参考编写用例。
+
+基础的目录结构如下
+```
+features/
+features/test/
+features/test/everything.feature
+features/steps/
+features/steps/steps.py
+```
+复杂些的目录结构参考如下
+```
+features/
+features/test/
+features/test/list.feature
+features/test/buy.feature
+features/test/detail.feature
+features/steps/
+features/steps/steps.py
+```
+
+### features文件
+> feature文件包含用户动作，行为特征描述及预期结果的文本，行为特征部分使用Gherkin语言编写。
+
+这些文件使用自然语言编写 - 最好由软件项目中的非技术业务参与者编写。功能文件有两个目的——文档和自动化测试。
+
+大多数行都以关键字开头（“功能”、“场景”、“场景大纲”、“当”、“而且”、“那么”……）
+
+文件中的任何位置都允许使用注释行。
+
+**功能**是被测试功能的一些合理的描述性标题，由场景组成。他们可以选择有一个描述、一个背景和一组标签。
+
+**背景**由一系列类似于场景的步骤组成。它允许您向功能的场景添加一些上下文。后台在此功能的每个场景之前执行。
+
+**场景**标题应该是被测试场景的合理描述性标题，由一系列给定条件的步骤组成
+
+**场景大纲**包含功能的详细描述，可以有一组预期条件和结果来配合您的场景步骤
+
+以下是中文feature例子
 ![featureCN](images/feature_zhCN.png)
 
-* 英文测试用例
+以下是英文feature例子
 ![feature_en](images/feature_en.png)
 
-### 提供了常用的语句模板,方便开箱即用
-> 以下是部分模版，[更多模版](https://github.com/ctripcorp/flybirds/blob/main/docs/casedsl_zhCN.md)
+
+### step语句模板
+> 以下列出了部分模版，[更多模版查阅](https://github.com/ctripcorp/flybirds/blob/main/docs/casedsl_zhCN.md)
 
 |  语句模板	  | 语义  |
 |  :----      | :----  |
@@ -46,41 +108,170 @@
 | **启动APP []**      | 启动APP |
 |   -----  | ----- |
 
-### 接下来，了解下安装使用的具体步骤
 
-1. **使用`pip`安装flybirds框架，过程中会自动安装所需的 [依赖包](https://github.com/ctripcorp/flybirds/blob/main/docs/relate_zhCN.md)**
+### Hooks
+用户可在以下文件中定义hooks
+```
+pscript/dsl/step/hook.py
+```
+* **before_step(context, step), after_step(context, step)**
+
+  在每个步骤(step)之前和之后运行
+
+* **before_scenario(context, scenario), after_scenario(context, scenario)**
+
+  在每个场景(senario)之前和之后运行
+
+* **before_feature(context, feature), after_feature(context, feature)**
+
+  在每个功能文件(feature)之前和之后运行
+
+* **before_tag(context, tag), after_tag(context, tag)**
+
+  在用给定名称标记(tag)的部分之前和之后运行
+
+* **before_all(context), after_all(context)**
+
+  在所有执行之前和之后运行
+
+### 标签(Tags)
+> 可以使用tag标记不同的场景，方便有选择性的运行。
+
+下面是一个例子
+![tag](images/tag.png)
+
+运行有特定tag的场景，多个用逗号隔开
+```
+flybirds run -T tag1,tag2
+```
+
+‘-’开头表示运行不包含某tag的场景
+```
+flybirds run -T -tag
+```
+
+### 测试报告(report)
+> 测试报告包含汇总Summary和功能(feature)、场景(senario)的执行结果，对于失败的场景(senario)，报告中会展示当时的屏幕图像和视频, 下面是一个例子。
+![report](images/report.png)
+
+
+## 进阶使用
+
+### 运行参数
+
+可以在终端输入以下内容来查看**flybirds**运行项目时支持的操作
+```bash
+flybirds run --help
+```
+
+- **--path, -P    TEXT(可选)**
+
+指定需要执行的feature集合，可以是目录，也可以指定到具体feature文件，默认是 ‘**features**’ 目录.
+
+示例:
 
 ```bash
-pip install flybirds
+flybirds run -P ./features/test/demo.feature
 ```
-2. **使用脚手架创建项目**
+- **--tag, -T    TEXT(可选)**
+
+运行有特定tag的场景，多个用逗号隔开，‘-’开头表示不运行包含此tag的场景
+```bash
+flybirds run -T tag1,tag2,-tag3,tag4
+```
+- **--format, -F    TEXT(可选)**
+
+指定生成测试结果的格式，默认是 json. 
+
+示例:
 
 ```bash
-flybirds create 
+#默认
+flybirds run --format=json
 ```
-![clicreate](images/clicreate.png)
 
-为了帮助使用，项目创建时，还会在test目录下生成演示features，方便用户参考编写用例。
-
-**项目结构**
-- config：配置文件
-- features：测试用例feature文件
-- pscript：自定义的扩展脚本
-- report：测试报告
-
+### 配置参数
 **提供了丰富的配置项,可参考[帮助文档](https://github.com/ctripcorp/flybirds/blob/main/docs/demoproject_zhCN.md)进行配置**
 
-必须配置项：deviceId packageName。连接IOS设备时，必须额外配置webDriverAgent、platform。
+必须配置项：deviceId packageName。
+
+连接IOS设备时，需要额外配置webDriverAgent、platform。
 
 ![configimg](images/confignew.png)
 
-3. **运行测试，默认运行features目录下所有文件**
+### 自定义语句
 
-```bash
-flybirds run 
+在编写Feature的过程中，可能会遇到提供的公共语句不能满足自身项目的需求，需要自定义语句。比如：需要对接某个内部工具API，此时需要用到自定义语句功能。
+
+自定义语句功能会用到python，如果你不了解这门编程语言，也不必要太担心，因为只会使用到最基础的python语法，这并不会太难。
+
+**使用方法**
+1. 进入项目目录"psscript/dsl/steps"
+2. 新建.py文件来编写自定义语句
+3. 在feature/steps/steps.py中import该.py文件
+
+示例代码如下
+![dsl_extend](images/dsl_extend.png)
+
+对于团队内部通用的自定义功能，可以考虑创建一个extend package，flybirds支持动态加载，package命名包含“-flybirds-plugin”即可。
+
+
+### 自定义扩展
+
+理论上BDD-UI-Testing 可以适用在所有端，比如：APP、Web、小程序。
+
+框架的插件式设计模式，保留了良好的扩展，虽然当前版本只开放了APP端支持，未来我们会逐步开放更多。
+**以web为例**
+1. 在`plugins.default`下添加自己的web包 
+2. 然后添加web对应的实现。比如`page.py,element.py`如果需要增加其他的插件实现类，只需要在`GlobalContext`类中添加对应的名称。
+3. 在`plugin.event`下添加自己的web包。
+4. 在`event.web`包下重写或者新增类，比如重写`run`事件可以在`plugin.event.web`下面添加"run.py"，具体实现逻辑可以参照已有的`run.py`。
+5. 最后需要在项目配置文件"flybirdes_config.json"找到 `device_info.platform`配置值为"web"。
+
+- 还可以通过配置"plugin_info.json"对已有的plugins进行修改(只支持修改不支持新增)，比如你希望对plugins下面`ios.app`进行修改：
+  1. 可以在本地创建一个自己 app.py
+  2. 在plugin_info.json对应平台中添加如下配置:
+  ```json
+     "app": {
+        "path": "local_path/app.py",
+        "ns": "demo.test"
+      }`
+  ```
+  >  "path"为你的本地路径，"ns"为你的包名,注意包名要唯一,不可和其他地方有冲突
+
+
+### 怎样支持其他自然语言
+
+flybirds可以支持40几种语言，在以下文件中增加公共方法的语言配置即可。
 ```
-> 运行前，请确保配置的测试设备能够正常连接并下载安装测试应用包：[设备连接常见问题](https://github.com/ctripcorp/flybirds/blob/main/README.md)
+flybirds/core/dsl/globalization/i18n.py
+```
 
-最终会得到类似如下的测试报告，对于失败用例，配置项`failRerun`为"true"时会自动重跑失败的case
-![report](images/report.png)
+示例代码如下
+![lang](images/lang_extend.png)
 
+## 持续集成
+flybirds cli提供的命令行执行模式，可以非常方便加入各种持续集成工具.
+
+以Jenkins为例：
+```bash
+# Inside the jenkins shell command
+cd {PATH_TO_PROJECT_FOLDER}
+# Run
+flybirds run -P ./features/test/demo.feature
+cp -R reports $WORKSPACE
+```
+
+## 更多信息
+* 贡献
+  1. Fork 仓库
+  2. 创建分支 (`git checkout -b my-new-feature`)
+  3. 提交修改 (`git commit -am 'Add some feature'`)
+  4. 推送 (`git push origin my-new-feature`)
+  5. 创建 PR
+* 欢迎在 github [issues](https://github.com/ctripcorp/flybirds/issues) 区提问
+
+* 支持邮箱：flybirds_support@trip.com
+
+## 最后
+到这里，介绍就结束了，非常感谢你的耐心阅读。开源不易，你的[**Star和建议**](https://github.com/ctripcorp/flybirds)是对我们最大的支持和鼓励。我们会根据大家的反馈对项目进行迭代，努力为社区提供更好的产品。
