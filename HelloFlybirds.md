@@ -229,7 +229,7 @@ flybirds run --help
 ![report](images/report.png)
 
 
-## 自定义语句
+## 自定义step语句模板
 
 在编写Feature的过程中，可能会遇到提供的公共语句不能满足自身项目的需求，需要自定义语句。比如：需要对接某个内部工具API，此时需要用到自定义语句功能。
 
@@ -246,11 +246,11 @@ flybirds run --help
 对于团队内部通用的自定义功能，可以考虑创建一个extend package，flybirds支持动态加载，package命名包含“-flybirds-plugin”即可。
 
 
-## 自定义扩展
+## 自定义框架扩展
 
 理论上BDD-UI-Testing 可以适用在所有端，比如：APP、Web、小程序。
 
-框架的插件式设计模式，保留了良好的扩展，虽然当前版本只开放了APP端支持，未来我们会逐步开放更多。
+框架的插件式设计模式，保留了良好的扩展，虽然当前版本只开放了APP端支持，未来会逐步开放更多。
 **以web为例**
 1. 在`plugins.default`下添加自己的web包 
 2. 然后添加web对应的实现。比如`page.py,element.py`如果需要增加其他的插件实现类，只需要在`GlobalContext`类中添加对应的名称。
@@ -270,7 +270,7 @@ flybirds run --help
   >  "path"为你的本地路径，"ns"为你的包名,注意包名要唯一,不可和其他地方有冲突
 
 
-## 其他自然语言支持
+## 其他语种支持
 
 flybirds可以支持40几种语言，在以下文件中增加公共方法的语言配置即可。
 ```
@@ -304,4 +304,4 @@ cp -R reports $WORKSPACE
 * 支持邮箱：flybirds_support@trip.com
 
 ## 最后
-到这里，介绍就结束了，非常感谢你的耐心阅读。开源不易，你的[**Star和建议**](https://github.com/ctripcorp/flybirds)是对我们最大的支持和鼓励。后续我们会根据大家的反馈进行持续迭代，努力为社区提供更好的产品。
+到这里，介绍就结束了，非常感谢你的耐心阅读。开源不易，你的[**Star和建议**](https://github.com/ctripcorp/flybirds)是对我们最大的支持和鼓励。我们会根据大家的反馈持续迭代，努力为社区提供更好的产品。
