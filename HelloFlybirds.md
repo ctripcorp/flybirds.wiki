@@ -71,7 +71,7 @@ features/test/ios/en/everything.feature
 cd {PATH_TO_PROJECT_FOLDER}
 flybirds run -P features/test/android
 ```
-框架会通过`flybirds_config`中配置的`packagePath`自动下载测试包并安装（请确保手机已经打开”允许安装未知来源“ ）,运行后结果如下
+框架会通过`flybirds_config`中配置的`packagePath`自动下载测试包并安装（请确保手机已经打开”允许安装未知来源“ ）, 运行结果如下
 ```
 11 features passed, 0 failed, 0 skipped, 0 untested
 23 scenarios passed, 0 failed, 0 skipped, 0 untested
