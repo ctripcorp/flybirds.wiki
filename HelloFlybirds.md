@@ -201,7 +201,7 @@ flybirds run -T tag1,tag2
 flybirds run -T -tag
 ```
 
-## 运行前准备
+## 运行前检查
 
 1. 请确保配置的测试设备能够正常连接
     - Android: 执行命令 `adb devices` , 检查设备列表中是否包含测试设备
@@ -264,7 +264,7 @@ flybirds run --help
   ```
 
 ## 配置参数
-**提供了丰富的配置项,可参考[帮助文档](https://github.com/ctripcorp/flybirds/blob/main/docs/demoproject_zhCN.md)进行配置**
+**提供了丰富的配置项 ｜ [帮助文档](https://github.com/ctripcorp/flybirds/blob/main/docs/demoproject_zhCN.md)**
 
 必须配置项：deviceId packageName。
 
@@ -273,7 +273,7 @@ flybirds run --help
 ![configimg](images/confignew.png)
 
 ## 报告(report)
-> 测试报告包含汇总Summary和功能(feature)、场景(senario)的执行结果，对于失败的场景(senario)，报告中会展示当时的屏幕图像和视频, 下面是一个例子。
+> 报告包含汇总Summary和功能(feature)、场景(senario)的执行结果，对于失败的场景(senario)，报告中会展示当时的屏幕图像和视频, 下面是一个例子。
 ![report](images/report.png)
 
 
@@ -298,24 +298,24 @@ flybirds run --help
 
 理论上BDD-UI-Testing 可以适用在所有端，比如：APP、Web、小程序。
 
-框架的插件式设计模式，保留了良好的扩展，虽然当前版本只开放了APP端支持，未来会逐步开放更多。
-**以web为例**
+框架的插件式设计模式，保留了良好的扩展，虽然当前版本只开放了APP端支持，未来会逐步开放更多。  
+**以web支持为例**
 1. 在`plugins.default`下添加自己的web包 
-2. 然后添加web对应的实现。比如`page.py,element.py`如果需要增加其他的插件实现类，只需要在`GlobalContext`类中添加对应的名称。
+2. 添加web对应的实现。比如`page.py,element.py`，如果需要增加其他的插件实现类，只需要在`GlobalContext`类中添加对应的名称。
 3. 在`plugin.event`下添加自己的web包。
-4. 在`event.web`包下重写或者新增类，比如重写`run`事件可以在`plugin.event.web`下面添加"run.py"，具体实现逻辑可以参照已有的`run.py`。
-5. 最后需要在项目配置文件"flybirdes_config.json"找到 `device_info.platform`配置值为"web"。
+4. 在`event.web`包下重写或者新增类，比如重写`run`事件可以在`plugin.event.web`下面添加"run.py"，具体实现逻辑可参照已有的`run.py`。
+5. 在项目配置文件"flybirdes_config.json"配置 `device_info.platform`值为"web"。
 
 - 还可以通过配置"plugin_info.json"对已有的plugins进行修改(只支持修改不支持新增)，比如你希望对plugins下面`ios.app`进行修改：
   1. 可以在本地创建一个自己 app.py
   2. 在plugin_info.json对应平台中添加如下配置:
   ```json
      "app": {
-        "path": "local_path/app.py",
-        "ns": "demo.test"
+        "path": "{local_path}/app.py",
+        "ns": "app.plugin"
       }
   ```
-  >  "path"为你的本地路径，"ns"为你的包名,注意包名要唯一,不可和其他地方有冲突
+  >  {local_path} 为本地路径，"ns"为包名,注意包名的唯一性
 
 
 ## 其他语种支持
