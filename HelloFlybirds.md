@@ -51,7 +51,7 @@ flybirds create
 
 ## 快速上手
 
-**运行演示**
+### 运行演示
 
 为了帮助使用，项目创建时，会生成中英文的Android、iOS演示feature，方便用户参考。
 
@@ -86,7 +86,7 @@ Took 5m21.300s
 
 接下来，了解更多项目细节
 
-**项目结构**
+### 项目结构
 - config：配置文件
 - features：测试用例feature文件
 - pscript：自定义扩展
@@ -124,7 +124,7 @@ feature文件，也称为功能文件，有两个目的：文档和自动化测�
 
 **功能(Feature)** 是被测试功能的一些合理的描述性标题，由场景组成。他们可以选择有一个描述、一个背景和一组标签。
 
-**背景(Background)** 由一系列类似于场景的步骤组成。它允许您向功能的场景添加一些上下文。后台在此功能的每个场景之前执行。
+**背景(Background)** 由一系列类似于场景的步骤组成。它允许您向功能的场景添加一些上下文。在此功能的每个场景之前执行。
 
 **场景(Senario)** 标题应该是被测试场景的合理描述性标题，由一系列给定条件的步骤组成
 
@@ -138,7 +138,7 @@ feature文件，也称为功能文件，有两个目的：文档和自动化测�
 
 
 ### step语句模板
-> 以下列出了部分模版，[更多模版查阅](https://github.com/ctripcorp/flybirds/blob/main/docs/casedsl_zhCN.md)
+> 以下列出了部分模版 | [更多模版查阅](https://github.com/ctripcorp/flybirds/blob/main/docs/casedsl_zhCN.md)
 
 |  语句模板	  | 语义  |
 |  :----      | :----  |
@@ -226,7 +226,7 @@ flybirds run -T -tag
        2. 开启wdaproxy： ```shell tidevice --udid 
        $udid wdaproxy -B $web_driver_angnt_bundle_id -p $port```
 
-## 运行
+## 运行参数
 
 可以在终端输入以下内容来查看**flybirds**运行项目时支持的操作
 ```bash
