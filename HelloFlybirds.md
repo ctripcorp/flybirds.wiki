@@ -39,11 +39,46 @@ flybirds create
 
 ## 快速上手
 
+**运行演示**
+
+为了帮助使用，项目创建时，会生成中英文的Android、iOS演示feature，方便用户参考。
+
+```
+features/test/
+features/test/android
+features/test/android/cn/everything.feature
+features/test/android/en/everything.feature
+features/test/ios
+features/test/ios/cn/everything
+features/test/ios/en/everything
+```
+
+以“Android”为例，确认设备正常连接后，运行
+```
+cd {PATH_TO_PROJECT_FOLDER}
+flybirds run -P features/test/android
+```
+框架会通过`flybirds_config`中配置的`packagePath`自动下载测试包并安装（请确保手机已经打开”允许安装未知来源“ ）,运行后结果如下
+```
+11 features passed, 0 failed, 0 skipped, 0 untested
+23 scenarios passed, 0 failed, 0 skipped, 0 untested
+117 steps passed, 0 failed, 0 skipped, 0 undefined, 0 untested
+Took 5m21.300s
+=====================================================================================
+    Multiple Cucumber HTML report generated in:
+
+    /Users/test/my_first_project/report/7eb9162a-9d42-4fde-a5d7-d8d4bca7a8d8/index.html
+=====================================================================================
+```
+
+接下来，了解下更多项目细节
+
 **项目结构**
 - config：配置文件
 - features：测试用例feature文件
 - pscript：自定义扩展
 - report：测试报告
+
 
 ### features目录
 > 为了帮助使用，项目创建时，会生成中英文Android、iOS演示feature，方便用户参考编写用例。
@@ -288,7 +323,7 @@ cli提供的命令行执行模式，可以非常方便加入各种持续集成�
 # Inside the jenkins shell command
 cd {PATH_TO_PROJECT_FOLDER}
 # Run
-flybirds run -P ./features/test/demo.feature
+flybirds run -P ./features/test/everything.feature
 cp -R reports $WORKSPACE
 ```
 
