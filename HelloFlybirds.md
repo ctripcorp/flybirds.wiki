@@ -65,8 +65,9 @@ features/test/ios/cn/everything.feature
 features/test/ios/en/everything.feature
 ```
 
-以“Android”为例，检查设备已正常连接｜[检查方法](https://airtest.doc.io.netease.com/IDEdocs/device_connection/2_android_faq/)  
-开始运行
+以“Android”为例
+1. 执行命令 `adb devices` , 检查设备列表中是否包含测试设备
+2. 开始运行
 ```
 cd {PATH_TO_PROJECT_FOLDER}
 flybirds run -P features/test/android
