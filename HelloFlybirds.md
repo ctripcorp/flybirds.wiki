@@ -229,7 +229,7 @@ flybirds run -T -tag
 
 ## 运行参数
 
-可以在终端输入以下内容来查看**flybirds**运行项目时支持的操作
+在终端输入以下内容来查看**flybirds**运行项目时支持的操作
 ```bash
 flybirds run --help
 ```
@@ -299,15 +299,17 @@ flybirds run --help
 
 理论上BDD-UI-Testing 可以适用在所有端，比如：APP、Web、小程序。
 
-框架的插件式设计模式，保留了良好的扩展，虽然当前版本只开放了APP端支持，未来会逐步开放更多。  
-**以web支持为例**
+框架的插件式设计模式，保留了良好的扩展，虽然当前版本只开放了APP端支持，未来会逐步开放更多。，下面是两个例子供大家参考。  
+
+**增加web端扩展**
 1. 在`plugins.default`下添加自己的web包 
 2. 添加web对应的实现。比如`page.py,element.py`，如果需要增加其他的插件实现类，只需要在`GlobalContext`类中添加对应的名称。
 3. 在`plugin.event`下添加自己的web包。
 4. 在`event.web`包下重写或者新增类，比如重写`run`事件可以在`plugin.event.web`下面添加"run.py"，具体实现逻辑可参照已有的`run.py`。
 5. 在项目配置文件"flybirdes_config.json"配置 `device_info.platform`值为"web"。
 
-- 还可以通过配置"plugin_info.json"对已有的plugins进行修改(只支持修改不支持新增)，比如你希望对plugins下面`ios.app`进行修改：
+**修改当前APP端扩展**
+- 可通过配置"plugin_info.json"对已有的plugins进行修改(只支持修改不支持新增)，比如你希望对plugins下面`ios.app`进行修改：
   1. 可以在本地创建一个自己 app.py
   2. 在plugin_info.json对应平台中添加如下配置:
   ```json
