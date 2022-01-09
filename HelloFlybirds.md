@@ -27,7 +27,19 @@
 1. **使用`pip`安装flybirds框架，过程中会自动安装所需的 [依赖包](https://github.com/ctripcorp/flybirds/blob/main/docs/relate_zhCN.md)**
 
 ```bash
-pip install flybirds
+pip3 install flybirds
+```
+在Mac/Linux系统下，需要手动赋予adb可执行权限
+
+- for mac
+```bash
+cd {your_python_path}/site-packages/airtest/core/android/static/adb/mac
+chmod +x adb
+```
+- for linux
+```bash
+cd {your_python_path}/site-packages/airtest/core/android/static/adb/linux
+chmod +x adb
 ```
 2. **使用脚手架创建项目**
 
@@ -53,7 +65,8 @@ features/test/ios/cn/everything
 features/test/ios/en/everything
 ```
 
-以“Android”为例，确认设备正常连接后，运行
+以“Android”为例，检查设备已正常连接｜[检查方法](https://airtest.doc.io.netease.com/IDEdocs/device_connection/2_android_faq/)  
+开始运行
 ```
 cd {PATH_TO_PROJECT_FOLDER}
 flybirds run -P features/test/android
