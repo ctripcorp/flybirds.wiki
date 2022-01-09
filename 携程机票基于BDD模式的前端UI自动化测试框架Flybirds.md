@@ -1,5 +1,3 @@
-# 携程机票基于BDD模式的前端UI自动化测试框架Flybirds
-
 ## **BDD（Behavior Driven Development）**
 > 即行为驱动开发，是敏捷开发技术之一，通过自然语言定义系统行为，以功能使用者的角度，编写需求场景，且这些行为描述可以直接形成需求文档，同时也是测试标准。
 ![BDD1](images/bdd1.png)
