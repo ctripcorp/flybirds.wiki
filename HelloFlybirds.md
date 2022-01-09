@@ -61,8 +61,8 @@ features/test/android
 features/test/android/cn/everything.feature
 features/test/android/en/everything.feature
 features/test/ios
-features/test/ios/cn/everything
-features/test/ios/en/everything
+features/test/ios/cn/everything.feature
+features/test/ios/en/everything.feature
 ```
 
 以“Android”为例，检查设备已正常连接｜[检查方法](https://airtest.doc.io.netease.com/IDEdocs/device_connection/2_android_faq/)  
