@@ -1,2 +1,2 @@
 Welcome to the flybirds wiki!
-> [基于BDD模式的前端UI自动化测试框架flybirds](携程机票基于BDD模式的前端UI自动化测试框架Flybirds)
+> [【开源】携程机票UI自动化测试框架flybirds](携程机票UI自动化测试框架Flybirds)
