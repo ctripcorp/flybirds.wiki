@@ -9,7 +9,7 @@
 
 * 基于Behave，实现BDD中“自然语言测试用例文档”和“自动化测试代码”关联需要用到支持BDD工具。
 * 基于Airtest，实现BDD中“测试用例能在自动化测试平台上执行”需要用到UI自动化测试框架。
-* 基于multiple-cucumber-html-reporter，实现可视化的测试报告
+* 基于Multiple-cucumber-html-reporter，实现可视化的测试报告
 
 ![architecture](images/architecture.png)
 
@@ -76,6 +76,7 @@ flybirds run -P features/test/android
 ```
 框架会通过`flybirds_config`中配置的`packagePath`自动下载测试包并安装（请确保手机已经打开”允许安装未知来源“ ）    
 运行结果如下
+
 ```
 11 features passed, 0 failed, 0 skipped, 0 untested
 23 scenarios passed, 0 failed, 0 skipped, 0 untested
@@ -88,7 +89,7 @@ Took 5m21.300s
 =====================================================================================
 ```
 
-接下来，了解更多项目细节
+接下来，了解下更多项目细节
 
 ### 项目结构
 - config：配置文件
@@ -346,7 +347,11 @@ flybirds run -P ./features/test/everything.feature
 cp -R reports $WORKSPACE
 ```
 
-## 更多信息
+## 发版计划
+我们将按照 SemVer 版本控制规范进行发版。非常欢迎您加入到我们的共建计划中，在 Github 上提出您的宝贵建议，以及在使用时遇到的一切问题，我们也会对此每周进行一次小版本的迭代。您也可以在这里给我们精神支持，点上一颗 Star。
+
+* Github地址：https://github.com/ctripcorp/flybirds
+* PyPI地址：https://pypi.org/project/flybirds
 * 贡献
   1. Fork 仓库
   2. 创建分支 (`git checkout -b my-new-feature`)
@@ -357,5 +362,3 @@ cp -R reports $WORKSPACE
 
 * 支持邮箱：flybirds_support@trip.com
 
-## 最后
-到这里，介绍就结束了，非常感谢你的耐心阅读。开源不易，你的[**Star和建议**](https://github.com/ctripcorp/flybirds)是对我们最大的支持和鼓励。我们会根据大家的反馈持续迭代，努力为社区提供更好的产品。
