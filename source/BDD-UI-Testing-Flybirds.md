@@ -355,9 +355,9 @@ cp -R reports $WORKSPACE
 ```
 
 ## 发版计划
-我们将按照 SemVer 版本控制规范进行发版。逐步新增功能和代码优化，非常欢迎您加入到我们的共建计划中，在 Github 上提出您的宝贵建议，以及在使用时遇到的一切问题，我们也会对此每周进行一次小版本的迭代。您也可以在这里给我们精神支持，点上一颗 Star。
+我们将按照 SemVer 版本控制规范进行发版。逐步新增功能和代码优化，非常欢迎您加入到我们的共建计划中，在 GitHub 上提出您的宝贵建议，以及在使用时遇到的一切问题，我们也会对此每周进行一次小版本的迭代。您也可以在这里给我们精神支持，点上一颗 Star。
 
-* Github地址：https://github.com/ctripcorp/flybirds
+* GitHub地址：https://github.com/ctripcorp/flybirds
 * PyPI地址：https://pypi.org/project/flybirds
 * 贡献
   1. Fork 仓库
@@ -365,7 +365,7 @@ cp -R reports $WORKSPACE
   3. 提交修改 (`git commit -am 'Add some feature'`)
   4. 推送 (`git push origin my-new-feature`)
   5. 创建 PR
-* 欢迎在 github [issues](https://github.com/ctripcorp/flybirds/issues) 区提问
+* 欢迎在 GitHub [issues](https://github.com/ctripcorp/flybirds/issues) 区提问
 
 * 支持邮箱：flybirds_support@trip.com
 
