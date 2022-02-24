@@ -282,7 +282,7 @@ flybirds run --help
 
 连接IOS设备时，需要额外配置webDriverAgent、platform。
 
-![configimg](images/confignew.png)
+![image](https://user-images.githubusercontent.com/19287139/155323963-cfa0c600-65c2-4314-97a7-b2d5aa482e3e.png)
 
 ## 报告(report)
 > 报告包含汇总Summary和功能(feature)、场景(senario)的执行结果，对于失败的场景(senario)，报告中会展示当时的屏幕图像和视频, 下面是一个例子。
