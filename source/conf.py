@@ -23,7 +23,7 @@ copyright = '2022, trip_flight'
 author = 'trip_flight'
 
 # The full version, including alpha/beta/rc tags
-release = 'v0.1.3'
+release = 'v0.1.5'
 
 
 # -- General configuration ---------------------------------------------------
