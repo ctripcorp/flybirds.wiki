@@ -31,6 +31,11 @@
 * 提供cli脚手架，快速搭建项目
 * 提供html报告
 
+## 环境要求
+
+- python(3.7-3.9)
+- nodejs(12+)
+
 ## 环境搭建
 
 1. **使用`pip`安装flybirds框架，过程中会自动安装所需的 [依赖包](https://github.com/ctripcorp/flybirds/blob/main/docs/relate_zhCN.md)**
@@ -429,6 +434,7 @@ timeout 等待消失的超时时间 ，优先级：默认值 < flybirds_config.j
 ```
 
 #### 录屏&截图
+> 对执行失败的用例，框架会自动录屏&截图，保存在测试报告中
 
 **开始录屏超时[time]**
 - 支持平台：Android
@@ -449,6 +455,13 @@ timeout 等待消失的超时时间 ，优先级：默认值 < flybirds_config.j
 - 语义：结束录制屏幕，并将视频文件关联到报告中
 ```js
 结束录屏
+```
+
+**全屏截图***
+- 支持平台：Android、iOS
+- 语义：截取当前屏幕快照并关联到报告中
+```js
+全屏截图
 ```
 
 #### 其它
