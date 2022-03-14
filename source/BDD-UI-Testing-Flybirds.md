@@ -563,6 +563,13 @@ flybirds run --help
 
   执行features目录下所有的feature文件
 
+```bash
+cd {PATH_TO_PROJECT_FOLDER}
+flybirds run  # 运行所有feature
+flybirds run -P features/test/android  # 运行所有android feature
+flybirds run -P features/test/ios # 运行所有ios feature
+```
+
 
 - **--path, -P**
 
