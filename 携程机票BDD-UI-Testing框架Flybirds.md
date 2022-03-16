@@ -18,7 +18,7 @@
 * 基于Airtest，实现BDD中“测试用例能在自动化测试平台上执行”需要用到UI自动化测试框架。
 * 基于Multiple-cucumber-html-reporter，实现可视化的测试报告
 
-![architecture](images/architecture.png)
+![architecture](https://raw.githubusercontent.com/wiki/ctripcorp/flybirds/images/architecture.png)
 
 ## 特性
 
@@ -60,7 +60,7 @@ chmod +x adb
 ```bash
 flybirds create 
 ```
-![clicreate](images/clicreate.png)
+![clicreate](https://raw.githubusercontent.com/wiki/ctripcorp/flybirds/images/clicreate.png)
 
 
 ## 快速上手
@@ -148,10 +148,10 @@ feature文件，也称为功能文件，有两个目的：文档和自动化测�
 **场景大纲(Senario Outline)** 包含功能的详细描述，可以有一组预期条件和结果来配合您的场景步骤
 
 以下是中文feature例子
-![featureCN](images/feature_zhCN.png)
+![featureCN](https://raw.githubusercontent.com/wiki/ctripcorp/flybirds/images/feature_zhCN.png)
 
 以下是英文feature例子
-![feature_en](images/feature_en.png)
+![feature_en](https://raw.githubusercontent.com/wiki/ctripcorp/flybirds/images/feature_en.png)
 
 
 ### step操作步骤
@@ -515,7 +515,7 @@ pscript/dsl/step/hook.py
 > 可以使用tag标记不同的场景，方便有选择性的运行。
 
 下面是一个例子
-![tag](images/tag.png)
+![tag](https://raw.githubusercontent.com/wiki/ctripcorp/flybirds/images/tag.png)
 
 运行有特定tag的场景，多个用逗号隔开
 ```
@@ -607,7 +607,7 @@ flybirds run --help
 
 ## 报告(report)
 > 报告包含汇总Summary和功能(feature)、场景(senario)的执行结果，对于失败的场景(senario)，报告中会展示当时的屏幕图像和视频, 下面是一个例子。
-![report](images/report.png)
+![report](https://raw.githubusercontent.com/wiki/ctripcorp/flybirds/images/report.png)
 
 
 ## 自定义step语句模板
@@ -622,7 +622,7 @@ flybirds run --help
 3. 在feature/steps/steps.py中import该.py文件
 
 示例代码如下
-![dsl_extend](images/dsl_extend.png)
+![dsl_extend](https://raw.githubusercontent.com/wiki/ctripcorp/flybirds/images/dsl_extend.png)
 
 对于团队内部通用的自定义功能，可以考虑创建一个extend package，flybirds支持动态加载，package命名包含“-flybirds-plugin”即可。
 
@@ -661,7 +661,7 @@ flybirds/core/dsl/globalization/i18n.py
 ```
 
 示例代码如下
-![lang](images/lang_extend.png)
+![lang](https://raw.githubusercontent.com/wiki/ctripcorp/flybirds/images/lang_extend.png)
 
 ## 持续集成
 cli提供的命令行执行模式，可以非常方便加入各种持续集成工具.
