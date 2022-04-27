@@ -19,7 +19,7 @@
 * 基于Playwright, 实现BDD中“测试用例能在自动化测试平台上执行”需要用到Web端UI自动化测试框架。
 * 基于Multiple-cucumber-html-reporter，实现可视化的测试报告
 
-![architecture](images/architecture.png)
+![architecture](images/flybirds.png)
 
 ## 特性
 
