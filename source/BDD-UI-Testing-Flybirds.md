@@ -21,6 +21,8 @@
 
 ![architecture](images/flybirds.png)
 
+![browser](images/browsers.png)
+
 ## 特性
 
 使用**Flybirds**你能够完成大部分的手机端自动化操作，以下是一些帮助入门的特性描述：
@@ -715,7 +717,7 @@ IOS必须配置项：platform、deviceId、packageName、webDriverAgent、
 
 Web必须配置项：platform、browserType、headless
 
-![configimg](images/confignew.png)
+![configimg](images/config.png)
 
 ## 报告(report)
 > 报告包含汇总Summary和功能(feature)、场景(senario)的执行结果，对于失败的场景(senario)，报告中会展示当时的屏幕图像和视频, 下面是一个例子。
