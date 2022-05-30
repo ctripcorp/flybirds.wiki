@@ -319,10 +319,10 @@ feature文件，也称为功能文件，有两个目的：文档和自动化测�
 以下是英文feature例子
 ![feature_en](images/feature_en.png)
 
-## 配置参数
+### 配置参数
 进行**移动端**测试时，必须配置项：`deviceId` 、`packageName`。在IOS设备上测试时，必须额外配置`webDriverAgent`。
 
-### **flybirds_config.json**
+#### **flybirds_config.json**
 
 - `packageName` 
 
@@ -492,7 +492,7 @@ feature文件，也称为功能文件，有两个目的：文档和自动化测�
 
 
 
-### **schema_url.json**
+#### **schema_url.json**
 
 用于对多端页面的`schema`访问地址进行统一配置
 
@@ -514,12 +514,10 @@ feature文件，也称为功能文件，有两个目的：文档和自动化测�
     "ios": "/rn_test/ctrip_list_ios/",
     "web": "https://ctrip.test/list"
   }
-  
   ```
 
 
-
-### **ele_locator.json**
+#### **ele_locator.json**
 
 用于对多端元素的定位方式进行统一配置
 
@@ -542,9 +540,71 @@ feature文件，也称为功能文件，有两个目的：文档和自动化测�
     "web": "#s-top-loginbtn"
   }
   ```
+  
+### Hooks
+用户可在以下文件中定义hooks
+```
+pscript/dsl/step/hook.py
+```
+* **before_step(context, step), after_step(context, step)**
+
+  在每个步骤(step)之前和之后运行
+
+* **before_scenario(context, scenario), after_scenario(context, scenario)**
+
+  在每个场景(senario)之前和之后运行
+
+* **before_feature(context, feature), after_feature(context, feature)**
+
+  在每个功能文件(feature)之前和之后运行
+
+* **before_tag(context, tag), after_tag(context, tag)**
+
+  在用给定名称标记(tag)的部分之前和之后运行
+
+* **before_all(context), after_all(context)**
+
+  在所有执行之前和之后运行
+
+### 标签(Tags)
+> 可以使用tag标记不同的场景，方便有选择性的运行。
+
+下面是一个例子
+![tag](images/tag.png)
+
+运行有特定tag的场景，多个用逗号隔开
+```
+flybirds run -T tag1,tag2
+```
+
+‘-’开头表示运行不包含某tag的场景
+```
+flybirds run -T -tag
+```
+
+### 报告(report)
+> 报告包含汇总Summary和功能(feature)、场景(senario)的执行结果，对于失败的场景(senario)，报告中会展示当时的屏幕图像和视频, 下面是一个例子。
+![report](images/report.png)
 
 
-## step操作步骤
+### 自定义step DSL
+
+在编写Feature的过程中，可能会遇到提供的公共语句不能满足自身项目的需求，需要自定义语句。比如：需要对接某个内部工具API，此时需要用到自定义语句功能。
+
+自定义语句功能会用到python，如果你不了解这门编程语言，也不必要太担心，因为只会使用到最基础的python语法，这并不会太难。
+
+**使用方法**
+1. 进入项目目录"psscript/dsl/steps"
+2. 新建.py文件来编写自定义语句
+3. 在feature/steps/steps.py中import该.py文件
+
+示例代码如下
+![dsl_extend](images/dsl_extend.png)
+
+对于团队内部通用的自定义功能，可以考虑创建一个extend package，flybirds支持动态加载，package命名包含“-flybirds-plugin”即可。
+
+
+## step DSL
 上面例子中的关键字“当”、“而且”和“那么”部分构成了测试用例的操作步骤，这些操作步骤框架中已经通过python实现。
 
 当然在这个架构中, 各端略有不同，主要是各端的平台差异性导致，以下是各端具体支持的 DSL step 列表, 大部分step能够适用于多端
@@ -1105,47 +1165,6 @@ timeout 等待消失的超时时间 ，优先级：默认值 < flybirds_config.j
 ```
 
 
-## Hooks
-用户可在以下文件中定义hooks
-```
-pscript/dsl/step/hook.py
-```
-* **before_step(context, step), after_step(context, step)**
-
-  在每个步骤(step)之前和之后运行
-
-* **before_scenario(context, scenario), after_scenario(context, scenario)**
-
-  在每个场景(senario)之前和之后运行
-
-* **before_feature(context, feature), after_feature(context, feature)**
-
-  在每个功能文件(feature)之前和之后运行
-
-* **before_tag(context, tag), after_tag(context, tag)**
-
-  在用给定名称标记(tag)的部分之前和之后运行
-
-* **before_all(context), after_all(context)**
-
-  在所有执行之前和之后运行
-
-## 标签(Tags)
-> 可以使用tag标记不同的场景，方便有选择性的运行。
-
-下面是一个例子
-![tag](images/tag.png)
-
-运行有特定tag的场景，多个用逗号隔开
-```
-flybirds run -T tag1,tag2
-```
-
-‘-’开头表示运行不包含某tag的场景
-```
-flybirds run -T -tag
-```
-
 ## 多浏览器并发
 依托PlayWright的跨浏览器能力，Flybirds支持所有的现代渲染引擎，包括 Chromium、WebKit 和 Firefox。
 ![image](images/browsers.png)
@@ -1168,36 +1187,11 @@ flybirds run -D browserType=webkit,firefox
 ```
 
 
-
-
-
-## 报告(report)
-> 报告包含汇总Summary和功能(feature)、场景(senario)的执行结果，对于失败的场景(senario)，报告中会展示当时的屏幕图像和视频, 下面是一个例子。
-![report](images/report.png)
-
-
-## 自定义step语句模板
-
-在编写Feature的过程中，可能会遇到提供的公共语句不能满足自身项目的需求，需要自定义语句。比如：需要对接某个内部工具API，此时需要用到自定义语句功能。
-
-自定义语句功能会用到python，如果你不了解这门编程语言，也不必要太担心，因为只会使用到最基础的python语法，这并不会太难。
-
-**使用方法**
-1. 进入项目目录"psscript/dsl/steps"
-2. 新建.py文件来编写自定义语句
-3. 在feature/steps/steps.py中import该.py文件
-
-示例代码如下
-![dsl_extend](images/dsl_extend.png)
-
-对于团队内部通用的自定义功能，可以考虑创建一个extend package，flybirds支持动态加载，package命名包含“-flybirds-plugin”即可。
-
-
 ## 自定义框架扩展
 
 Flybirds的插件式设计模式，保留了良好的扩展，未来我们会开放更多。  
 
-### 修改扩展
+**修改扩展**
 
 如果你希望在项目中修改当前扩展，你可以用本地文件替换plugin下面的（app,device,element,app,step,screen,screen_record），并在 "plugin_info.json" 中做相应配置。
 
@@ -1206,14 +1200,14 @@ Flybirds的插件式设计模式，保留了良好的扩展，未来我们会开
     1. 在本地创建一个py文件命名为 screen.py
     2. 在plugin_info.json 的web中添加如下配置:
   ```json
-    "screen": {
+    "screen"： {
     "path": "{local_path}/screen.py",
     "ns": "screen.plugin.myextend"
     }
   ```
   >  {local_path} 为本地路径，"ns"为包名,注意包名的唯一性(以上包名只是例子不做强制限制)
 
-## 内部增强包
+**内部增强包**
 
 对于团队内部通用的自定义功能，可以考虑创建一个extend package，Flybirds支持动态加载，package命名包含“-flybirds-plugin”即可。 携程机票内部，针对DevOps的各类工具，增强包中都进行了对接，安装后就可以使用。
 
