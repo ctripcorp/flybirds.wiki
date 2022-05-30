@@ -142,7 +142,9 @@ playwright install webkit
 playwright install --help
 ```
 
-## 运行参数
+## 运行
+
+### 运行参数
 
 在终端输入以下内容来查看**flybirds**运行项目时支持的操作
 ```bash
@@ -320,6 +322,8 @@ feature文件，也称为功能文件，有两个目的：文档和自动化测�
 ![feature_en](images/feature_en.png)
 
 ### 配置参数
+
+#### 必须配置项
 进行**移动端**测试时，必须配置项：`deviceId` 、`packageName`。在IOS设备上测试时，必须额外配置`webDriverAgent`。
 
 #### **flybirds_config.json**
@@ -587,7 +591,7 @@ flybirds run -T -tag
 ![report](images/report.png)
 
 
-### 自定义step DSL
+### 自定义DSL step
 
 在编写Feature的过程中，可能会遇到提供的公共语句不能满足自身项目的需求，需要自定义语句。比如：需要对接某个内部工具API，此时需要用到自定义语句功能。
 
@@ -604,63 +608,65 @@ flybirds run -T -tag
 对于团队内部通用的自定义功能，可以考虑创建一个extend package，flybirds支持动态加载，package命名包含“-flybirds-plugin”即可。
 
 
-## step DSL
+## DSL step
+
+### DSL step列表
 上面例子中的关键字“当”、“而且”和“那么”部分构成了测试用例的操作步骤，这些操作步骤框架中已经通过python实现。
 
 当然在这个架构中, 各端略有不同，主要是各端的平台差异性导致，以下是各端具体支持的 DSL step 列表, 大部分step能够适用于多端
 
-| 语句模板                                                     | 语义                                                         | 适用于         |
-| ------------------------------------------------------------ | ------------------------------------------------------------ | -------------- |
-| 跳转到[]                                                     | 跳转到指定的url地址                                          | android 、web  |
-| 等待[]秒                                                     | 等待一段时间                                                 | ALL            |
-| 页面渲染完成出现元素[]                                       | 进入新的页面时检查指定元素是否渲染完成                       | ALL            |
-| 点击[]                                                       | 点击指定属性的元素                                           | ALL            |
-| 点击文案[]                                                   | 点击指定文案的元素                                           | ALL            |
-| 点击屏幕位置[][]                                             | 点击屏幕指定位置                                             | ALL            |
-| 在 [] 中输入[]                                               | 在指定选择器中输入字符串                                     | ALL            |
-| 在[]中清空并输入[]                                           | 在指定选择器中清空并输入字符串                               | Web            |
-| 向[] 查找[]的元素                                            | 向指定方向查找指定属性的元素                                 | ALL            |
-| 全屏向[] 滑动[]                                              | 全屏向指定方向滑动指定距离                                   | ALL            |
-| [] 向[] 滑动[]                                               | 在指定区域内向指定方向滑动指定距离                           | ALL            |
-| 存在[]的文案                                                 | 检查页面中存在指定的字符串                                   | ALL            |
-| 不存在[]的文案                                               | 检查页面中不存在指定的字符串                                 | ALL            |
-| 存在[]的元素                                                 | 检查页面中存在指定属性的元素                                 | ALL            |
-| 不存在[]的元素                                               | 检查页面中不存在指定属性的元素                               | ALL            |
-| 元素[]消失                                                   | 检查页面中指定属性的元素在指定时间内消失                     | App            |
-| 文案[]消失                                                   | 检查页面中指定的字符串在规定时间内从页面消失                 | App            |
-| 文案[] 的属性[] 为 []                                        | 检查页面中指定文案的指定属性为指定值                         | ALL            |
-| 元素[] 的属性[] 为 []                                        | 检查页面中指定元素的指定属性为指定值                         | ALL            |
-| 元素[] 位置[] 秒内未变动                                     | 检查页面中指定元素的位置在指定时间内未发生变化               | App            |
-| [] 的文案为[]                                                | 检查页面中指定元素的文案等于指定值                           | ALL            |
-| [] 的文案包含[]                                              | 检查页面中指定元素的文案包含指定值                           | ALL            |
-| 回到首页                                                     | 回到首页                                                     | ALL            |
-| 全屏截图                                                     | 保存当前屏幕图像                                             | ALL            |
-| 开始录屏                                                     | 开始录制视频                                                 | App            |
-| 开始录屏超时[]                                               | 开始录屏并设置超时时间                                       | App            |
-| 结束录屏                                                     | 结束录制视频                                                 | ALL            |
-| 连接设备[]                                                   | 连接测试设备                                                 | App            |
-| 安装APP[]                                                    | 安装APP                                                      | android        |
-| 删除APP[]                                                    | 删除APP                                                      | android        |
-| 启动APP[]                                                    | 启动APP                                                      | App            |
-| 重启APP                                                      | 重启APP                                                      | App            |
-| 关闭App                                                      | 关闭App                                                      | App            |
-| 登录账号[] 密码[]                                            | 使用账号密码进行登录                                         | ALL            |
-| 退出登录                                                     | 退出系统登录                                                 | ALL            |
-| 返回上一页                                                   | 返回上一页面                                                 | Android 、 web |
-| 在[]中向[]查找[]的元素                                       | 在指定 选择器 的元素内 向指定方向滑动查找 指定选择器的元素   | ALL            |
-| 在[]中选择[]                                                 | 在web页面下拉框元素中选择指定值                              | web            |
-| 存在[父选择器]的[子选择器]的元素                             | 存在某个父元素，并且该父元素下存在某个子元素                 | web            |
-| [父选择器]的[子选择器]的文案为[]                             | 存在某个父元素，并且该父元素下某个子元素的文案为指定字符串   | web            |
-| 缓存服务请求[operation[,operation ...]]                      | 缓存该服务的最后一次请求报文到本地。 <br />注意： operation 是 url 最后一个\ 和 ？ 中间的字符串，即请求名 | web            |
-| 移除请求缓存[operation[,operation ...]]                      | 从本地清除该服务的请求缓存报文。<br />注意： operation 是 url 最后一个\ 和 ？ 中间的字符串，即请求名 | web            |
-| 移除所有请求缓存                                             | 移除所有请求的缓存报文                                       | web            |
+|DSL step                                                               | 语义                                                         | 适用于         |
+|-----------------------------------------------------------------------| ------------------------------------------------------------ | -------------- |
+| 跳转到[]                                                                 | 跳转到指定的url地址                                          | android 、web  |
+| 等待[]秒                                                                 | 等待一段时间                                                 | ALL            |
+| 页面渲染完成出现元素[]                                                          | 进入新的页面时检查指定元素是否渲染完成                       | ALL            |
+| 点击[]                                                                  | 点击指定属性的元素                                           | ALL            |
+| 点击文案[]                                                                | 点击指定文案的元素                                           | ALL            |
+| 点击屏幕位置[][]                                                            | 点击屏幕指定位置                                             | ALL            |
+| 在 [] 中输入[]                                                            | 在指定选择器中输入字符串                                     | ALL            |
+| 在[]中清空并输入[]                                                           | 在指定选择器中清空并输入字符串                               | Web            |
+| 向[] 查找[]的元素                                                           | 向指定方向查找指定属性的元素                                 | ALL            |
+| 全屏向[] 滑动[]                                                            | 全屏向指定方向滑动指定距离                                   | ALL            |
+| [] 向[] 滑动[]                                                           | 在指定区域内向指定方向滑动指定距离                           | ALL            |
+| 存在[]的文案                                                               | 检查页面中存在指定的字符串                                   | ALL            |
+| 不存在[]的文案                                                              | 检查页面中不存在指定的字符串                                 | ALL            |
+| 存在[]的元素                                                               | 检查页面中存在指定属性的元素                                 | ALL            |
+| 不存在[]的元素                                                              | 检查页面中不存在指定属性的元素                               | ALL            |
+| 元素[]消失                                                                | 检查页面中指定属性的元素在指定时间内消失                     | App            |
+| 文案[]消失                                                                | 检查页面中指定的字符串在规定时间内从页面消失                 | App            |
+| 文案[] 的属性[] 为 []                                                       | 检查页面中指定文案的指定属性为指定值                         | ALL            |
+| 元素[] 的属性[] 为 []                                                       | 检查页面中指定元素的指定属性为指定值                         | ALL            |
+| 元素[] 位置[] 秒内未变动                                                       | 检查页面中指定元素的位置在指定时间内未发生变化               | App            |
+| [] 的文案为[]                                                             | 检查页面中指定元素的文案等于指定值                           | ALL            |
+| [] 的文案包含[]                                                            | 检查页面中指定元素的文案包含指定值                           | ALL            |
+| 回到首页                                                                  | 回到首页                                                     | ALL            |
+| 全屏截图                                                                  | 保存当前屏幕图像                                             | ALL            |
+| 开始录屏                                                                  | 开始录制视频                                                 | App            |
+| 开始录屏超时[]                                                              | 开始录屏并设置超时时间                                       | App            |
+| 结束录屏                                                                  | 结束录制视频                                                 | ALL            |
+| 连接设备[]                                                                | 连接测试设备                                                 | App            |
+| 安装APP[]                                                               | 安装APP                                                      | android        |
+| 删除APP[]                                                               | 删除APP                                                      | android        |
+| 启动APP[]                                                               | 启动APP                                                      | App            |
+| 重启APP                                                                 | 重启APP                                                      | App            |
+| 关闭App                                                                 | 关闭App                                                      | App            |
+| 登录账号[] 密码[]                                                           | 使用账号密码进行登录                                         | ALL            |
+| 退出登录                                                                  | 退出系统登录                                                 | ALL            |
+| 返回上一页                                                                 | 返回上一页面                                                 | Android 、 web |
+| 在[]中向[]查找[]的元素                                                        | 在指定 选择器 的元素内 向指定方向滑动查找 指定选择器的元素   | ALL            |
+| 在[]中选择[]                                                              | 在web页面下拉框元素中选择指定值                              | web            |
+| 存在[父选择器]的[子选择器]的元素                                                    | 存在某个父元素，并且该父元素下存在某个子元素                 | web            |
+| [父选择器]的[子选择器]的文案为[]                                                   | 存在某个父元素，并且该父元素下某个子元素的文案为指定字符串   | web            |
+| 缓存服务请求[operation[,operation ...]]                                     | 缓存该服务的最后一次请求报文到本地。 <br />注意： operation 是 url 最后一个\ 和 ？ 中间的字符串，即请求名 | web            |
+| 移除请求缓存[operation[,operation ...]]                                     | 从本地清除该服务的请求缓存报文。<br />注意： operation 是 url 最后一个\ 和 ？ 中间的字符串，即请求名 | web            |
+| 移除所有请求缓存                                                              | 移除所有请求的缓存报文                                       | web            |
 | 监听服务[operation[,operation ...]]绑定MockCase[mockCaseId[,mockCaseId ...]] | 监听相关operation的请求并拦截，用mockCaseId的返回报文进行替换<br />注意：operation 是url 最后一个\ 和 ？ 中间的字符串 | web            |
-| 移除服务监听[operation[,operation ...]]                      | 移除operation 的请求监听<br />注意：operation 是url 最后一个\ 和 ？ 中间的字符串 | web            |
-| 移除所有服务监听                                             | 移除所有请求监听                                             | web            |
-| 验证服务请求[operation]与[target_data_path]一致              | 比对相关operation的缓存报文与target_data_path对应的文件内容<br />注意：operation 是url 最后一个\ 和 ？ 中间的字符串 | web            |
-| 验证服务非json请求[operation]与[target_data_path]一致        | 比对相关operation的非json类型的缓存报文与target_data_path对应的文件内容<br />注意：operation 是url 最后一个\ 和 ？ 中间的字符串 | web            |
-| 验证服务[operation]的请求参数[target_json_path]与[expect_value]一致 | 检查相关operation的缓存报文体对应参数的值与给定的期望值是否一致<br />注意：operation 是url 最后一个\ 和 ？ 中间的字符串 | web            |
-| \-----                                                       | \-----                                                       | \-----         |
+| 移除服务监听[operation[,operation ...]]                                     | 移除operation 的请求监听<br />注意：operation 是url 最后一个\ 和 ？ 中间的字符串 | web            |
+| 移除所有服务监听                                                              | 移除所有请求监听                                             | web            |
+| 验证服务请求[operation]与[target_data_path]一致                                | 比对相关operation的缓存报文与target_data_path对应的文件内容<br />注意：operation 是url 最后一个\ 和 ？ 中间的字符串 | web            |
+| 验证服务非json请求[operation]与[target_data_path]一致                           | 比对相关operation的非json类型的缓存报文与target_data_path对应的文件内容<br />注意：operation 是url 最后一个\ 和 ？ 中间的字符串 | web            |
+| 验证服务[operation]的请求参数[target_json_path]与[expect_value]一致               | 检查相关operation的缓存报文体对应参数的值与给定的期望值是否一致<br />注意：operation 是url 最后一个\ 和 ？ 中间的字符串 | web            |
+| \-----                                                                | \-----                                                       | \-----         |
 
 
 ### 连接设备[]
@@ -1086,6 +1092,426 @@ timeout 等待消失的超时时间 ，优先级：默认值 < flybirds_config.j
 - `regex: root\\['head'\\]\\['extension'\\]\\[\\d+\\]\\['value'\\]`  是一个正则表达式。 `getRecommendHotelList` 请求体中所有匹配该路径的节点在比对时都将被忽略。
      🧨  **注意：** 配置正则表达式时，请在字符串前用`regex:`进行标注申明。
 
+## Android端例子
+
+### 点击
+```Gherkin
+# language: zh-CN
+功能: flybirds功能测试-android click
+
+   场景: 验证点击--点击屏幕位置
+     当   启动APP[ctrip.android.view]
+     而且 点击屏幕位置[580,1200]
+     而且 等待[5]秒
+     那么 全屏截图
+     那么 关闭App
+
+
+   场景: 验证点击--点击元素
+     当  启动APP[ctrip.android.view]
+     而且 页面渲染完成出现元素[text=机票]
+     而且 点击[text=机票]
+     那么 全屏截图
+
+
+   场景: 验证点击--点击并输入
+     当  启动APP[ctrip.android.view]
+     而且 页面渲染完成出现元素[text=搜索]
+     而且 在[text=搜索]中输入[flybirds]
+     而且 等待[10]秒
+     那么 全屏截图
+```
+
+### 查找元素
+```Gherkin
+# language: zh-CN
+功能: flybirds功能测试-android find element
+
+  场景: 验证元素操作--在页面中查找
+     当  启动APP[ctrip.android.view]
+     而且 页面渲染完成出现元素[text=机票]
+     那么 在[android.widget.LinearLayout]中向下查找[text=机票]的元素
+
+
+   场景: 验证元素操作--在全屏查找
+     当  启动APP[ctrip.android.view]
+     而且 页面渲染完成出现元素[text=机票]
+     那么 向下查找[text=租车]的元素
+```
+
+### 录屏
+```Gherkin
+# language: zh-CN
+功能:  flybirds功能测试-android device record
+
+   场景: 验证设备录屏--录屏
+     当  启动APP[ctrip.android.view]
+     而且 页面渲染完成出现元素[text=机票]
+     而且 开始录屏
+     而且 点击[text=机票]
+     而且 等待[10]秒
+     那么 结束录屏
+     那么 关闭App
+
+
+   场景:验证设备录屏--录屏超时
+     当  启动APP[ctrip.android.view]
+     而且 页面渲染完成出现元素[text=机票]
+     而且  开始录屏超时[50]
+     而且  点击文案[机票]
+     而且  等待[10]秒
+     那么 结束录屏
+     那么 关闭App
+```
+
+### 滑动
+```Gherkin
+# language: zh-CN
+功能: flybirds功能测试-android swipe
+
+   场景: 验证滑动--元素滑动
+     当  启动APP[ctrip.android.view]
+     而且 页面渲染完成出现元素[text=租车]
+     而且 [text=租车]向上滑动[600]
+     而且 等待[5]秒
+     那么 元素[text=租车]位置[5]秒内未变动
+     那么 存在元素[text=搜索]
+     那么 存在[搜索]的文案
+
+
+   场景: 验证滑动--全屏滑动
+     当  启动APP[ctrip.android.view]
+     而且 页面渲染完成出现元素[text=租车]
+     而且 全屏向上滑动[600, readyTime=3, duration=2]
+     那么 不存在[text=机票]的元素
+     那么 不存在[升级攻略]的文案
+     那么 元素[text=机票]消失
+     那么 文案[机票]消失
+```
+
+### 验证元素
+```Gherkin
+# language: zh-CN
+功能: flybirds功能测试-android verify element
+
+   场景: 验证元素--元素文案
+     当  启动APP[ctrip.android.view]
+     而且 页面渲染完成出现元素[text=机票]
+     那么 [text=机票]的文案为[机票]
+     那么 [text=机票]的文案包含[机]
+
+
+   场景: 验证元素--元素属性
+     当  启动APP[ctrip.android.view]
+     而且 页面渲染完成出现元素[text=机票]
+     那么 元素[text=机票]的属性[text]为机票
+
+```
+
+## iOS端例子
+
+### 点击
+```Gherkin
+# language: zh-CN
+功能:  flybirds功能测试-ios click
+
+   场景: 验证点击--点击屏幕位置
+     当   启动APP[com.ctrip.inner.wireless]
+     而且 点击屏幕位置[580,1200]
+     而且 等待[5]秒
+     那么 全屏截图
+     那么 关闭App
+
+
+   场景: 验证点击--点击元素
+     当  启动APP[com.ctrip.inner.wireless]
+     而且 页面渲染完成出现元素[label=机票]
+     而且 点击[label=机票]
+     那么 全屏截图
+
+
+   场景: 验证点击--点击并输入
+     当  启动APP[com.ctrip.inner.wireless]
+     而且 页面渲染完成出现元素[label=搜索]
+     而且 在[label=搜索]中输入[flybirds]
+     而且 等待[10]秒
+     那么 全屏截图
+```
+
+### 查找元素
+```Gherkin
+# language: zh-CN
+功能: flybirds功能测试-ios find element
+
+   场景: 验证元素操作--在页面中查找
+     当  启动APP[com.ctrip.inner.wireless]
+     而且 页面渲染完成出现元素[label=机票]
+     那么 在[ScrollView]中向下查找[label=租车]的元素
+
+
+   场景: 验证元素操作--在全屏查找
+     当  启动APP[com.ctrip.inner.wireless]
+     而且 页面渲染完成出现元素[label=机票]
+     那么 向下查找[label=租车]的元素
+```
+
+### 滑动
+```Gherkin
+# language: zh-CN
+功能: flybirds功能测试-ios swipe
+
+   场景: 验证滑动--元素滑动
+     当  启动APP[com.ctrip.inner.wireless]
+     而且 页面渲染完成出现元素[label=租车]
+     而且 [label=租车]向上滑动[600]
+     而且 等待[5]秒
+     那么 元素[label=租车]位置[5]秒内未变动
+     那么 存在元素[label=租车]
+     那么 存在[租车]的元素
+
+
+   场景: 验证滑动--全屏滑动
+     当  启动APP[com.ctrip.inner.wireless]
+     而且 页面渲染完成出现元素[label=租车]
+     而且 全屏向上滑动[600, readyTime=3, duration=2]
+     那么 不存在[label=机票]的元素
+     那么 不存在[升级攻略]的文案
+     那么 元素[label=机票]消失
+     那么 文案[搜索]消失
+```
+
+### 验证
+```Gherkin
+  # language: zh-CN
+ 功能: flybirds功能测试-ios verify element
+
+   场景: 验证元素--元素文案
+     当  启动APP[com.ctrip.inner.wireless]
+     而且 页面渲染完成出现元素[label=机票]
+     那么 [label=机票]的文案为[机票]
+     那么 [label=机票]的文案包含[机]
+
+
+   场景: 验证元素--元素属性
+     当  启动APP[com.ctrip.inner.wireless]
+     而且 页面渲染完成出现元素[label=机票]
+     那么 元素[label=机票]的属性[label]为机票
+
+```
+
+## Web端例子
+
+### 点击
+```Gherkin
+# language: zh-CN
+功能: web点击
+
+    场景: 点击元素
+    假如 跳转页面到[百度]
+    而且 点击[#s-top-loginbtn]
+    而且 等待[3]秒
+    那么 全屏截图
+
+
+    场景: 点击文案
+    假如 跳转页面到[百度]
+    而且 点击文案[新闻]
+    而且 等待[3]秒
+    那么 全屏截图
+
+
+    场景: 点击屏幕位置
+    假如 跳转页面到[百度]
+    而且 点击屏幕位置[720,400]
+    而且 等待[3]秒
+    那么 全屏截图
+```
+
+### 查找元素
+```Gherkin
+# language: zh-CN
+功能: web查找元素
+
+    场景: 在全屏查找
+    假如 跳转页面到[百度]
+    而且 页面渲染完成出现元素[text=新闻]
+    那么 向下查找[text=关于百度]的元素
+
+
+    场景: 在父元素中查找子元素
+    假如 跳转页面到[百度]
+    那么 存在[#hotsearch-content-wrapper]的[li.hotsearch-item.odd[data-index="2"]]的元素
+    那么 [.s-bottom-layer-content]的[text=帮助中心]文案为[帮助中心]
+```
+
+### 输入
+```Gherkin
+# language: zh-CN
+功能: 输入操作
+
+    场景: 输入
+    假如 跳转页面到[百度]
+    而且 在[#kw]中输入[flybirds]
+    而且 等待[3]秒
+    那么 全屏截图
+
+
+    场景: 清空并输入
+    假如 跳转页面到[百度]
+    而且 在[#kw]中输入[flybirds]
+    而且 等待[3]秒
+    那么 在[#kw]中清空并输入[input test]
+    那么 全屏截图
+
+```
+
+### 页面操作
+```Gherkin
+# language: zh-CN
+功能: 页面操作
+
+    场景: 返回上一页
+    假如 跳转页面到[列表页]
+    而且 页面渲染完成出现元素[text=霸王别姬 - Farewell My Concubine]
+    而且 点击[text=霸王别姬 - Farewell My Concubine]
+    而且 等待[3]秒
+    而且 返回上一页
+    而且 等待[2]秒
+    那么 结束录屏
+
+
+    场景: 判断当前页面
+    假如 跳转页面到[列表页]
+    而且 页面渲染完成出现元素[text=霸王别姬 - Farewell My Concubine]
+    而且 点击[text=霸王别姬 - Farewell My Concubine]
+    而且 等待[3]秒
+    那么 当前页面是[列表详情页]
+```
+
+### 录屏
+```Gherkin
+# language: zh-CN
+功能:  web录屏
+
+    场景:录屏
+    假如 跳转页面到[百度]
+    而且 页面渲染完成出现元素[text=新闻]
+    而且 点击[#s-top-loginbtn]
+    而且 等待[10]秒
+    那么 结束录屏
+
+```
+
+### 下拉框选择
+```Gherkin
+# language: zh-CN
+功能: 下拉框
+
+    场景: 下拉框选择
+    假如 跳转页面到[携程]
+    而且 在[#J_roomCountList]中选择[6间]
+    而且 等待[5]秒
+    那么 结束录屏
+```
+
+### 滑动
+```Gherkin
+# language: zh-CN
+功能: web滑动
+
+    场景: 滑动
+    假如 跳转页面到[列表页]
+    而且 等待[2]秒
+    而且 [text=霸王别姬 - Farewell My Concubine]向下滑动[600]
+    而且 等待[5]秒
+    那么 存在元素[text=肖申克的救赎 - The Shawshank Redemption]
+    那么 存在[肖申克的救赎 - The Shawshank Redemption]的文案
+
+
+    场景:全屏滑动
+    假如 跳转页面到[列表页]
+    而且 等待[2]秒
+    而且 全屏向下滑动[600]
+    而且 等待[5]秒
+    那么 不存在[text=测试]的元素
+    那么 不存在[测试]的文案
+```
+
+### 验证
+```Gherkin
+# language: zh-CN
+功能: web元素属性验证
+
+    场景: 验证元素文案
+    假如 跳转页面到[百度]
+    那么 [text=新闻]的文案为[新闻]
+    那么 [text=新闻]的文案包含[新]
+
+
+    场景: 验证元素属性
+    假如 跳转页面到[百度]
+    那么 元素[#kw]的属性[name]为wd
+    那么 元素[#su]的属性[value]为百度一下
+
+```
+
+### 缓存服务请求
+```Gherkin
+# language: zh-CN
+功能: 缓存服务请求
+
+    场景:验证缓存服务请求
+    假如 缓存服务请求[getRecommendHotelList]
+    假如 缓存服务请求[writecookie]
+    而且 跳转页面到[携程官网]
+    那么 等待[5]秒
+    而且 移除请求缓存[getRecommendHotelList]
+    而且 移除所有请求缓存
+
+
+    场景:验证缓存服务请求--同时传入多个参数
+    假如 缓存服务请求[getRecommendHotelList,writecookie]
+    而且 跳转页面到[携程官网]
+    那么 等待[5]秒
+    而且 移除请求缓存[getRecommendHotelList,writecookie]
+```
+
+### 验证服务请求
+```Gherkin
+# language: zh-CN
+功能: 验证比较服务请求
+
+    场景: json类型服务请求比对
+    假如 缓存服务请求[getRecommendHotelList]
+    而且 跳转页面到[携程官网]
+    那么 等待[5]秒
+    而且 验证服务[getRecommendHotelList]的请求参数[head.syscode]与[PC]一致
+    而且 验证服务[getRecommendHotelList]的请求参数[$.cityId]与[2]一致
+    而且 验证服务[getRecommendHotelList]的请求参数[cityId]与[2]一致
+    而且 验证服务请求[getRecommendHotelList]与[compareData/getRecommendHotelList.json]一致
+
+
+    场景: 非json类型服务请求比对
+    假如 缓存服务请求[writecookie]
+    而且 跳转到[携程官网]
+    那么 等待[5]秒
+    而且 验证服务非json请求[writecookie]与[compareData/writecookie.txt]一致
+
+```
+
+### 服务监听Mock
+```Gherkin
+# language: zh-CN
+功能: 监听并mock服务请求
+
+    场景: 服务监听与mock
+    假如 监听服务[movie]绑定MockCase[4245512]
+    当   跳转页面到[列表页]
+    那么 等待[10]秒
+    而且 移除服务监听[movie]
+    而且 移除所有服务监听
+
+```
 
 ## 多端应用例子
 
