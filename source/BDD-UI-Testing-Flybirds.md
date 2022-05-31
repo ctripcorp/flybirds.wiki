@@ -1101,7 +1101,7 @@ timeout 等待消失的超时时间 ，优先级：默认值 < flybirds_config.j
      🧨  **注意：** 配置正则表达式时，请在字符串前用`regex:`进行标注申明。
 
 ## Android端例子
-
+使用cli脚手架创建项目后，可在目录`{your project}/features/test/android/`中找到以下例子
 ### 点击
 ```Gherkin
 # language: zh-CN
@@ -1217,7 +1217,7 @@ timeout 等待消失的超时时间 ，优先级：默认值 < flybirds_config.j
 ```
 
 ## iOS端例子
-
+使用cli脚手架创建项目后，可在目录`{your project}/features/test/ios/`中找到以下例子
 ### 点击
 ```Gherkin
 # language: zh-CN
@@ -1308,7 +1308,7 @@ timeout 等待消失的超时时间 ，优先级：默认值 < flybirds_config.j
 ```
 
 ## Web端例子
-
+使用cli脚手架创建项目后，可在目录`{your project}/features/test/web/`中找到以下例子
 ### 点击
 ```Gherkin
 # language: zh-CN
