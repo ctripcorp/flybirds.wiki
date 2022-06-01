@@ -615,6 +615,31 @@ flybirds run -T -tag
 
 对于团队内部通用的自定义功能，可以考虑创建一个extend package，flybirds支持动态加载，package命名包含“-flybirds-plugin”即可。
 
+### 自定义脚本
+
+项目目录`psscript/custom_handle`:存放python语言自定义的脚本
+包括自定义step语句，对接如mock等其他平台，自定义schema跳转逻辑，登陆登出，behave运行时各种钩子函数的扩展，参数处理方法等等
+
+- **custom_handle/operation.py** ：定义一些app、web特有的行为。比如，app的 schema跳转协议的拼接，登陆，登出，跳转到首页； web的创建自定义BrowserContext，获取MockData等。
+
+  示例一：web端自定义BrowserContext
+
+  ```python
+  def create_browser_context(browser):
+      """
+      custom creates a new browser context.
+      :param browser: the browser instance
+      """
+      # For example, adding parameter when create.
+      # locale: landuage
+      # viewport: screen size
+      context = browser.new_context(record_video_dir="videos",
+                                    ignore_https_errors=True,
+                                    locale="en",
+                                    viewport={"width": 800, "height": 800})
+      return context
+  
+  ```
 
 ## DSL step
 
