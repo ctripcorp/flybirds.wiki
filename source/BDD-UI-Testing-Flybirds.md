@@ -630,9 +630,7 @@ flybirds run -T -tag
       custom creates a new browser context.
       :param browser: the browser instance
       """
-      # For example, adding parameter when create.
-      # locale: landuage
-      # viewport: screen size
+      # For example, adding parameter when create, locale: language, viewport: screen size
       context = browser.new_context(record_video_dir="videos",
                                     ignore_https_errors=True,
                                     locale="en",
