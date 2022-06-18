@@ -1335,7 +1335,7 @@ timeout 等待消失的超时时间 ，优先级：默认值 < flybirds_config.j
 ```
 
 ## OCR使用例子
-基于OCR进行页面元素识别、定位，解决了部分技术栈（如Flutter）下使用Poco无法对Android、iOS进行元素操作的问题
+基于OCR进行页面元素识别、定位，解决了部分技术栈（如Flutter）下使用Poco无法对Android、iOS进行元素操作的问题,支持Android、iOS端使用
 ### 6个OCR相关DSL API
 
 * ocr，全屏扫描
