@@ -360,6 +360,10 @@ feature文件，也称为功能文件，有两个目的：文档和自动化测�
 
   运行前需要全局登陆时会用此密码, 默认：“null”
 
+- `ocrLang`     
+
+  ocr扫描语言，默认："ch"
+
 - `deviceId` 
 
   示例为设备的序列号  Android设备使用 “adb devices” 获取, 默认："10.5.170.85:5555"
@@ -1328,6 +1332,61 @@ timeout 等待消失的超时时间 ，优先级：默认值 < flybirds_config.j
      而且 页面渲染完成出现元素[label=机票]
      那么 元素[label=机票]的属性[label]为机票
 
+```
+
+## OCR使用例子
+基于OCR进行页面元素识别、定位，解决了部分技术栈（如Flutter）下使用Poco无法对Android、iOS进行元素操作的问题
+### 6个OCR相关DSL API
+
+* ocr，全屏扫描
+* click ocr text[{selector}]，点击扫描文案[{selector}]
+* in ocr[{selector}]input[{param2}]，在扫描文字[{selector}]中输入[{param2}]
+* ocr exist text[{selector}]，扫描存在[{selector}]的文案
+* ocr not exist text[{selector}]，扫描不存在[{selector}]的文案
+* page ocr complete find text[{selector}]，页面扫描完成出现文字[{selector}]
+
+OCR支持的语言
+
+语种 | 缩写 |   | 语种 | 缩写 |   | 语种 | 缩写
+-- | -- | -- | -- | -- | -- | -- | --
+中文 | ch |   | 法文 | fr |   | 日文 | japan
+英文 | en |   | 德文 | german |   | 韩文 | korean
+繁体中文 | chinese_cht |   | 意大利文 | it |   | 俄罗斯文 | ru
+
+新增配置项
+
+* "ocrLang"     // ocr扫描语言，默认为ch简体中文
+
+### 例子
+```Gherkin
+# language: zh-CN
+功能: flybirds功能测试-android ocr
+  
+   场景: 验证扫描文字
+     当   启动APP[ctrip.android.view]
+     那么 页面扫描完成出现文字[机票]
+     那么 扫描存在[酒店]的文案
+     那么 扫描存在[旅游]的文案
+     那么 扫描不存在[机票机票]的文案
+
+   场景: 验证点击扫描文字
+     当   启动APP[ctrip.android.view]
+     那么 页面扫描完成出现文字[机票]
+     那么 点击扫描文案[机票]
+     而且 等待[1]秒
+     那么 页面扫描完成出现文字[阿克苏]
+     那么 点击扫描文案[阿克苏]
+     而且 等待[1]秒
+     而且 全屏向上滑动[300]
+     那么 页面扫描完成出现文字[阿克苏]
+     那么 点击扫描文案[阿克苏]
+     那么 全屏截图
+
+   场景: 验证输入
+     当   启动APP[ctrip.android.view]
+     那么 页面扫描完成出现文字[目的地/酒店/景点/关键字/航班号]
+     那么 在扫描文字[目的地/酒店/景点/关键字/航班号]中输入[上海]
+     那么 全屏截图
 ```
 
 ## Web端例子
