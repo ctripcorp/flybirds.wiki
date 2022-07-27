@@ -59,6 +59,7 @@ Flybirds从2022年初开源至今，通过与社区内活跃用户的交流和�
 * 基于BDD模式，类自然语言语法
 * 支持Android、iOS、Web 自动化操作、表单提交、UI元素校验、键盘输入、Deeplink跳转等
 * 支持多端脚本复用
+* 支持OCR
 * 支持多浏览器渲染引擎：Chromium、WebKit 和 Firefox
 * 支持多浏览器并发模式下的兼容性测试
 * 默认支持英文、中文两种语言，支持更多语言扩展
@@ -643,6 +644,43 @@ flybirds run -T -tag
   
   ```
 
+**自定义全局变量**
+
+1.  项目中自定义全局key
+```
+from flybirds.core.global_context import GlobalContext
+
+def set_global_value():
+# 设置全局key
+   GlobalContext.set_global_cache("order_id", "just a test")
+```
+
+2. 在  pscript 包下面的 [operation.py](http://operation.py/) 中添加如下方法,自定义全局key获取方法
+```
+from flybirds.core.global_context import GlobalContext
+
+def get_global_value(v):
+"""
+ replace with global cache
+ """
+# order_id 为通过其他step 向global cache 中设置的值
+ order_id = GlobalContext.get_global_cache("order_id")
+if order_id is not None:
+# 替换参数 v 中自定义全局缓存key（规则自己设定，框架不做限制）
+ return v.replace("@order_id@", order_id)
+# 返回为None 表示不做替换
+ return None
+```
+
+3. 在case中使用自定义的全局key：order_id
+```Gherkin
+场景: 输入
+假如 跳转页面到[百度]
+而且 在[#kw]中输入[@order_id@]
+而且 等待[3]秒
+那么 全屏截图
+```
+
 ## DSL step
 
 ### DSL step列表
@@ -650,58 +688,65 @@ flybirds run -T -tag
 
 当然在这个架构中, 各端略有不同，主要是各端的平台差异性导致，以下是各端具体支持的 DSL step 列表, 大部分step能够适用于多端
 
-|DSL step                                                               | 语义                                                         | 适用于         |
-|-----------------------------------------------------------------------| ------------------------------------------------------------ | -------------- |
-| 跳转到[]                                                                 | 跳转到指定的url地址                                          | android 、web  |
-| 等待[]秒                                                                 | 等待一段时间                                                 | ALL            |
-| 页面渲染完成出现元素[]                                                          | 进入新的页面时检查指定元素是否渲染完成                       | ALL            |
-| 点击[]                                                                  | 点击指定属性的元素                                           | ALL            |
-| 点击文案[]                                                                | 点击指定文案的元素                                           | ALL            |
-| 点击屏幕位置[][]                                                            | 点击屏幕指定位置                                             | ALL            |
-| 在 [] 中输入[]                                                            | 在指定选择器中输入字符串                                     | ALL            |
-| 在[]中清空并输入[]                                                           | 在指定选择器中清空并输入字符串                               | Web            |
-| 向[] 查找[]的元素                                                           | 向指定方向查找指定属性的元素                                 | ALL            |
-| 全屏向[] 滑动[]                                                            | 全屏向指定方向滑动指定距离                                   | ALL            |
-| [] 向[] 滑动[]                                                           | 在指定区域内向指定方向滑动指定距离                           | ALL            |
-| 存在[]的文案                                                               | 检查页面中存在指定的字符串                                   | ALL            |
-| 不存在[]的文案                                                              | 检查页面中不存在指定的字符串                                 | ALL            |
-| 存在[]的元素                                                               | 检查页面中存在指定属性的元素                                 | ALL            |
-| 不存在[]的元素                                                              | 检查页面中不存在指定属性的元素                               | ALL            |
-| 元素[]消失                                                                | 检查页面中指定属性的元素在指定时间内消失                     | App            |
-| 文案[]消失                                                                | 检查页面中指定的字符串在规定时间内从页面消失                 | App            |
-| 文案[] 的属性[] 为 []                                                       | 检查页面中指定文案的指定属性为指定值                         | ALL            |
-| 元素[] 的属性[] 为 []                                                       | 检查页面中指定元素的指定属性为指定值                         | ALL            |
-| 元素[] 位置[] 秒内未变动                                                       | 检查页面中指定元素的位置在指定时间内未发生变化               | App            |
-| [] 的文案为[]                                                             | 检查页面中指定元素的文案等于指定值                           | ALL            |
-| [] 的文案包含[]                                                            | 检查页面中指定元素的文案包含指定值                           | ALL            |
-| 回到首页                                                                  | 回到首页                                                     | ALL            |
-| 全屏截图                                                                  | 保存当前屏幕图像                                             | ALL            |
-| 开始录屏                                                                  | 开始录制视频                                                 | App            |
-| 开始录屏超时[]                                                              | 开始录屏并设置超时时间                                       | App            |
-| 结束录屏                                                                  | 结束录制视频                                                 | ALL            |
-| 连接设备[]                                                                | 连接测试设备                                                 | App            |
-| 安装APP[]                                                               | 安装APP                                                      | android        |
-| 删除APP[]                                                               | 删除APP                                                      | android        |
-| 启动APP[]                                                               | 启动APP                                                      | App            |
-| 重启APP                                                                 | 重启APP                                                      | App            |
-| 关闭App                                                                 | 关闭App                                                      | App            |
-| 登录账号[] 密码[]                                                           | 使用账号密码进行登录                                         | ALL            |
-| 退出登录                                                                  | 退出系统登录                                                 | ALL            |
-| 返回上一页                                                                 | 返回上一页面                                                 | Android 、 web |
-| 在[]中向[]查找[]的元素                                                        | 在指定 选择器 的元素内 向指定方向滑动查找 指定选择器的元素   | ALL            |
-| 在[]中选择[]                                                              | 在web页面下拉框元素中选择指定值                              | web            |
-| 存在[父选择器]的[子选择器]的元素                                                    | 存在某个父元素，并且该父元素下存在某个子元素                 | web            |
-| [父选择器]的[子选择器]的文案为[]                                                   | 存在某个父元素，并且该父元素下某个子元素的文案为指定字符串   | web            |
-| 缓存服务请求[operation[,operation ...]]                                     | 缓存该服务的最后一次请求报文到本地。 <br />注意： operation 是 url 最后一个\ 和 ？ 中间的字符串，即请求名 | web            |
-| 移除请求缓存[operation[,operation ...]]                                     | 从本地清除该服务的请求缓存报文。<br />注意： operation 是 url 最后一个\ 和 ？ 中间的字符串，即请求名 | web            |
-| 移除所有请求缓存                                                              | 移除所有请求的缓存报文                                       | web            |
-| 监听服务[operation[,operation ...]]绑定MockCase[mockCaseId[,mockCaseId ...]] | 监听相关operation的请求并拦截，用mockCaseId的返回报文进行替换<br />注意：operation 是url 最后一个\ 和 ？ 中间的字符串 | web            |
-| 移除服务监听[operation[,operation ...]]                                     | 移除operation 的请求监听<br />注意：operation 是url 最后一个\ 和 ？ 中间的字符串 | web            |
-| 移除所有服务监听                                                              | 移除所有请求监听                                             | web            |
-| 验证服务请求[operation]与[target_data_path]一致                                | 比对相关operation的缓存报文与target_data_path对应的文件内容<br />注意：operation 是url 最后一个\ 和 ？ 中间的字符串 | web            |
-| 验证服务非json请求[operation]与[target_data_path]一致                           | 比对相关operation的非json类型的缓存报文与target_data_path对应的文件内容<br />注意：operation 是url 最后一个\ 和 ？ 中间的字符串 | web            |
-| 验证服务[operation]的请求参数[target_json_path]与[expect_value]一致               | 检查相关operation的缓存报文体对应参数的值与给定的期望值是否一致<br />注意：operation 是url 最后一个\ 和 ？ 中间的字符串 | web            |
-| \-----                                                                | \-----                                                       | \-----         |
+| DSL step                                                            | 语义                                                                                         | 适用于           |
+|---------------------------------------------------------------------|--------------------------------------------------------------------------------------------|---------------|
+| 跳转到[]                                                               | 跳转到指定的url地址                                                                                | android 、web  |
+| 等待[]秒                                                               | 等待一段时间                                                                                     | ALL           |
+| 页面渲染完成出现元素[]                                                        | 进入新的页面时检查指定元素是否渲染完成                                                                        | ALL           |
+| 页面扫描完成出现元素[]                                                        | 进入新的页面时使用OCR检查指定元素是否渲染完成                                                                   | Android、iOS   |
+| 点击[]                                                                | 点击指定属性的元素                                                                                  | ALL           |
+| 点击文案[]                                                              | 点击指定文案的元素                                                                                  | ALL           |
+| 点击扫描文案[]                                                            | 使用OCR点击指定文案的元素                                                                             | Android、iOS           |
+| 点击屏幕位置[][]                                                          | 点击屏幕指定位置                                                                                   | ALL           |
+| 在 [] 中输入[]                                                          | 在指定选择器中输入字符串                                                                               | ALL           |
+| 在 扫描文字[] 中输入[]                                                      | 使用OCR在指定文字选择器中输入字符串                                                                        |  Android、iOS           |
+| 在[]中清空并输入[]                                                         | 在指定选择器中清空并输入字符串                                                                            | Web           |
+| 向[] 查找[]的元素                                                         | 向指定方向查找指定属性的元素                                                                             | ALL           |
+| 全屏向[] 滑动[]                                                          | 全屏向指定方向滑动指定距离                                                                              | ALL           |
+| [] 向[] 滑动[]                                                         | 在指定区域内向指定方向滑动指定距离                                                                          | ALL           |
+| 存在[]的文案                                                             | 检查页面中存在指定的字符串                                                                              | ALL           |
+| 不存在[]的文案                                                            | 检查页面中不存在指定的字符串                                                                             | ALL           |
+| 存在[]的元素                                                             | 检查页面中存在指定属性的元素                                                                             | ALL           |
+| 不存在[]的元素                                                            | 检查页面中不存在指定属性的元素                                                                            | ALL           |
+| 扫描存在[]的文案                                                           | 使用OCR检查页面中存在指定的文案                                                                          | Android、iOS   |
+| 扫描不存在[]的文案                                                          | 使用OCR检查页面中不存在指定的文案                                                                         | Android、iOS   |
+| 扫描包含[]的文案                                                           | 使用OCR检查页面中包含指定的文案                                                                          | Android、iOS   |
+| 切换OCR语言[]                                                           | 切换指定的OCR扫描语言                                                                               | Android、iOS   |
+| 元素[]消失                                                              | 检查页面中指定属性的元素在指定时间内消失                                                                       | App           |
+| 文案[]消失                                                              | 检查页面中指定的字符串在规定时间内从页面消失                                                                     | App           |
+| 文案[] 的属性[] 为 []                                                     | 检查页面中指定文案的指定属性为指定值                                                                         | ALL           |
+| 元素[] 的属性[] 为 []                                                     | 检查页面中指定元素的指定属性为指定值                                                                         | ALL           |
+| 元素[] 位置[] 秒内未变动                                                     | 检查页面中指定元素的位置在指定时间内未发生变化                                                                    | App           |
+| [] 的文案为[]                                                           | 检查页面中指定元素的文案等于指定值                                                                          | ALL           |
+| [] 的文案包含[]                                                          | 检查页面中指定元素的文案包含指定值                                                                          | ALL           |
+| 回到首页                                                                | 回到首页                                                                                       | ALL           |
+| 全屏截图                                                                | 保存当前屏幕图像                                                                                   | ALL           |
+| 开始录屏                                                                | 开始录制视频                                                                                     | App           |
+| 开始录屏超时[]                                                            | 开始录屏并设置超时时间                                                                                | App           |
+| 结束录屏                                                                | 结束录制视频                                                                                     | ALL           |
+| 连接设备[]                                                              | 连接测试设备                                                                                     | App           |
+| 安装APP[]                                                             | 安装APP                                                                                      | android       |
+| 删除APP[]                                                             | 删除APP                                                                                      | android       |
+| 启动APP[]                                                             | 启动APP                                                                                      | App           |
+| 重启APP                                                               | 重启APP                                                                                      | App           |
+| 关闭App                                                               | 关闭App                                                                                      | App           |
+| 登录账号[] 密码[]                                                         | 使用账号密码进行登录                                                                                 | ALL           |
+| 退出登录                                                                | 退出系统登录                                                                                     | ALL           |
+| 返回上一页                                                               | 返回上一页面                                                                                     | Android 、 web |
+| 在[]中向[]查找[]的元素                                                      | 在指定 选择器 的元素内 向指定方向滑动查找 指定选择器的元素                                                            | ALL           |
+| 在[]中选择[]                                                            | 在web页面下拉框元素中选择指定值                                                                          | web           |
+| 存在[父选择器]的[子选择器]的元素                                                  | 存在某个父元素，并且该父元素下存在某个子元素                                                                     | web           |
+| [父选择器]的[子选择器]的文案为[]                                                 | 存在某个父元素，并且该父元素下某个子元素的文案为指定字符串                                                              | web           |
+| 缓存服务请求[operation[,operation ...]]                                   | 缓存该服务的最后一次请求报文到本地。 <br />注意： operation 是 url 最后一个\ 和 ？ 中间的字符串，即请求名                         | web           |
+| 移除请求缓存[operation[,operation ...]]                                   | 从本地清除该服务的请求缓存报文。<br />注意： operation 是 url 最后一个\ 和 ？ 中间的字符串，即请求名                            | web           |
+| 移除所有请求缓存                                                            | 移除所有请求的缓存报文                                                                                | web           |
+| 监听服务[operation[,operation ...]]绑定MockCase[mockCaseId[,mockCaseId ...]] | 监听相关operation的请求并拦截，用mockCaseId的返回报文进行替换<br />注意：operation 是url 最后一个\ 和 ？ 中间的字符串           | web           |
+| 移除服务监听[operation[,operation ...]]                                   | 移除operation 的请求监听<br />注意：operation 是url 最后一个\ 和 ？ 中间的字符串                                  | web           |
+| 移除所有服务监听                                                            | 移除所有请求监听                                                                                   | web           |
+| 验证服务请求[operation]与[target_data_path]一致                              | 比对相关operation的缓存报文与target_data_path对应的文件内容<br />注意：operation 是url 最后一个\ 和 ？ 中间的字符串         | web           |
+| 验证服务非json请求[operation]与[target_data_path]一致                         | 比对相关operation的非json类型的缓存报文与target_data_path对应的文件内容<br />注意：operation 是url 最后一个\ 和 ？ 中间的字符串 | web           |
+| 验证服务[operation]的请求参数[target_json_path]与[expect_value]一致             | 检查相关operation的缓存报文体对应参数的值与给定的期望值是否一致<br />注意：operation 是url 最后一个\ 和 ？ 中间的字符串               | web           |
+| \-----                                                              | \-----                                                                                     | \-----        |
 
 
 ### 连接设备[]
@@ -1344,6 +1389,8 @@ timeout 等待消失的超时时间 ，优先级：默认值 < flybirds_config.j
 * ocr exist text[{selector}]，扫描存在[{selector}]的文案
 * ocr not exist text[{selector}]，扫描不存在[{selector}]的文案
 * page ocr complete find text[{selector}]，页面扫描完成出现文字[{selector}]
+* ocr contain text[{selector}]，扫描包含[{selector}]的文案
+* change ocr lang [{param}]， 切换OCR语言[{param}]
 
 OCR支持的语言
 
@@ -1356,6 +1403,13 @@ OCR支持的语言
 新增配置项
 
 * "ocrLang"     // ocr扫描语言，默认为ch简体中文
+* paddle_fix.json   // 对PaddleOCR扫描错误的结果进行补偿矫正
+```json
+{
+"{original value}":"{replace value}",
+"输公":"输入"
+}
+```
 
 ### 例子
 ```Gherkin
