@@ -1370,7 +1370,8 @@ timeout 等待消失的超时时间 ，优先级：默认值 < flybirds_config.j
 ## OCR & OpenCV使用例子
 - 基于OCR进行页面元素识别、定位，解决了部分技术栈（如Flutter）下使用Poco无法对Android、iOS进行元素操作的问题,支持Android、iOS端使用
 - 基于OpenCV进行页面图像级识别和定位
-### 相关DSL
+
+### DSL
 
 * ocr，全屏扫描
 * click ocr text[{selector}]，点击扫描文案[{selector}]
@@ -1404,6 +1405,7 @@ OCR支持的语言
 ```
 
 ### 例子
+**OCR**
 ```Gherkin
 # language: zh-CN
 功能: flybirds功能测试-android ocr
@@ -1435,7 +1437,7 @@ OCR支持的语言
      那么 全屏截图
 ```
 
-**图像识别使用例子**
+**图像识别**
 1. 在项目根目录下，创建图像存放目录，如："img"
 2. 将待检测的图像放入该目录
 3. 编写用例
