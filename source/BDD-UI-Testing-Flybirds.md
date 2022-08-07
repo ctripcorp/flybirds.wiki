@@ -24,6 +24,7 @@ Flybirds从2022年初开源至今，通过与社区内活跃用户的交流和�
 * 基于Behave，实现BDD中“自然语言测试用例文档”和“自动化测试代码”关联所需要用到的支持BDD工具。
 * 基于Airtest，实现BDD中“测试用例能在自动化测试平台上执行”所需要用到的UI自动化测试框架。
 * 基于Playwright, 实现BDD中“测试用例能在自动化测试平台上执行”需要用到Web端UI自动化测试框架。
+* 基于PaddleOCR和OpenCV, 实现BDD中“测试用例能在自动化测试平台上执行”需要用到的OCR和图像识别能力。
 * 基于Multiple-cucumber-html-reporter，实现可视化的测试报告
 
 ## 文件结构
@@ -57,9 +58,10 @@ Flybirds从2022年初开源至今，通过与社区内活跃用户的交流和�
 使用**Flybirds**你能够完成大部分的手机端自动化操作，以下是一些帮助入门的特性描述：
 
 * 基于BDD模式，类自然语言语法
-* 支持Android、iOS、Web 自动化操作、表单提交、UI元素校验、键盘输入、Deeplink跳转等
+* 支持自动化操作、表单提交、UI元素校验、键盘输入、Deeplink跳转等
+* 支持 Android、iOS、React Native、Flutter、Web
 * 支持多端脚本复用
-* 支持OCR
+* 支持OCR和OpenCV
 * 支持多浏览器渲染引擎：Chromium、WebKit 和 Firefox
 * 支持多浏览器并发模式下的兼容性测试
 * 默认支持英文、中文两种语言，支持更多语言扩展
@@ -1365,9 +1367,10 @@ timeout 等待消失的超时时间 ，优先级：默认值 < flybirds_config.j
 
 ```
 
-## OCR使用例子
-基于OCR进行页面元素识别、定位，解决了部分技术栈（如Flutter）下使用Poco无法对Android、iOS进行元素操作的问题,支持Android、iOS端使用
-### 8个OCR相关DSL API
+## OCR & OpenCV使用例子
+- 基于OCR进行页面元素识别、定位，解决了部分技术栈（如Flutter）下使用Poco无法对Android、iOS进行元素操作的问题,支持Android、iOS端使用
+- 基于OpenCV进行页面图像级识别和定位
+### 相关DSL
 
 * ocr，全屏扫描
 * click ocr text[{selector}]，点击扫描文案[{selector}]
@@ -1377,6 +1380,9 @@ timeout 等待消失的超时时间 ，优先级：默认值 < flybirds_config.j
 * page ocr complete find text[{selector}]，页面扫描完成出现文字[{selector}]
 * ocr contain text[{selector}]，扫描包含[{selector}]的文案
 * change ocr lang [{param}]， 切换OCR语言[{param}]
+* exist image [{param}], 存在图像[{param}]
+* not exist image [{param}], 不存在图像[{param}]
+* click image [{param}], 点击图像[{param}]
 
 OCR支持的语言
 
@@ -1427,6 +1433,25 @@ OCR支持的语言
      那么 页面扫描完成出现文字[目的地/酒店/景点/关键字/航班号]
      那么 在扫描文字[目的地/酒店/景点/关键字/航班号]中输入[上海]
      那么 全屏截图
+```
+
+**图像识别使用例子**
+1. 在项目根目录下，创建图像存放目录，如："img"
+2. 将待检测的图像放入该目录
+3. 编写用例
+
+```gherkin
+# language: zh-CN
+功能:首页图像信息校验
+
+@p1
+场景: 图像检查
+  当 启动APP[ctrip.english.debug]
+  那么 页面扫描完成出现文字[Discover]
+  那么 存在图像[img/exist.png]
+  那么 不存在图像[img/ne.png]
+  那么 点击图像[img/click.png]
+  那么 页面扫描完成出现文字[Search]
 ```
 
 ## Web端例子
