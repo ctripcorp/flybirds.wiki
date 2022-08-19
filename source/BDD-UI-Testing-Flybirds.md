@@ -1375,15 +1375,22 @@ timeout 等待消失的超时时间 ，优先级：默认值 < flybirds_config.j
 
 * ocr，全屏扫描
 * click ocr text[{selector}]，点击扫描文案[{selector}]
+   - 支持正则表达式语法
 * in ocr[{selector}]input[{param2}]，在扫描文字[{selector}]中输入[{param2}]
 * ocr exist text[{selector}]，扫描存在[{selector}]的文案
 * ocr not exist text[{selector}]，扫描不存在[{selector}]的文案
 * page ocr complete find text[{selector}]，页面扫描完成出现文字[{selector}]
+   - 支持正则表达式语法
+* from {param1} find[{selector}]text, 向{param1}扫描[{selector}]的文案"
+   - 支持正则表达式语法
 * ocr contain text[{selector}]，扫描包含[{selector}]的文案
+   - 支持正则表达式语法
 * change ocr lang [{param}]， 切换OCR语言[{param}]
 * exist image [{param}], 存在图像[{param}]
 * not exist image [{param}], 不存在图像[{param}]
 * click image [{param}], 点击图像[{param}]
+* from {param1} find[{selector}]image, 向{param1}查找[{selector}]的图像"
+        
 
 OCR支持的语言
 
@@ -1416,6 +1423,7 @@ OCR支持的语言
      那么 扫描存在[酒店]的文案
      那么 扫描存在[旅游]的文案
      那么 扫描不存在[机票机票]的文案
+     那么 向下扫描[热门城市]的文案
 
    场景: 验证点击扫描文字
      当   启动APP[ctrip.android.view]
@@ -1453,7 +1461,7 @@ OCR支持的语言
   那么 存在图像[img/exist.png]
   那么 不存在图像[img/ne.png]
   那么 点击图像[img/click.png]
-  那么 页面扫描完成出现文字[Search]
+  那么 向下扫描[[img/city.png]的图像
 ```
 
 ## Web端例子
