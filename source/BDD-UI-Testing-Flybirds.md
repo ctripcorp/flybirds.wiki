@@ -93,6 +93,14 @@ chmod +x adb
 cd {your_python_path}/site-packages/airtest/core/android/static/adb/linux
 chmod +x adb
 ```
+
+>**flybirds command not found** 解决办法 , 出现这个的原因一般有两个： 
+>1. 安装未成功，执行 `pip3 show flybirds`检查
+>2. 安装成功了，但是没有配置$PATH环境变量
+>如果是第二个原因，此时 `echo $PATH` 查看 flybirds 的安装目录是否在PATH中，如果没有，
+>在〜/ .bash_profile中中添加export PATH=$PATH:/usr/local/bin（假设安装目录为在/usr/local/bin）中然后source ~/.bash_profile使之生效。
+
+
 2. **使用脚手架创建项目**
 
 ```bash
