@@ -412,11 +412,11 @@ feature文件，也称为功能文件，有两个目的：文档和自动化测�
 
 - `beforeRunPage` 
 
-  在开始测试前对app的行为配置，默认时“重启app”保证测试时页面处于大首页，还有startApp(启动app)，stopApp(关闭app)、None(无任何操作), 默认："restartApp"
+  在开始测试前对app的行为配置，默认时“restartApp”保证测试时页面处于大首页，还有startApp(启动app)，stopApp(关闭app)、None(无任何操作), 默认："restartApp"
 
 - `scenarioFailPage`
 
-  在测试用例执行失败后对app的配置行为，默认是“重启app”保证当前内存中不会积压太多历史页面，还有backupPage(返回上一页)，stopApp(停止app)、None(无任何操作), 默认： "restartApp"
+  在测试用例执行失败后对app的配置行为，默认是“restartApp”保证当前内存中不会积压太多历史页面，还有backupPage(返回上一页)，stopApp(停止app)、None(无任何操作), 默认： "restartApp"
 
 - `scenarioSuccessPage` 
 
@@ -432,7 +432,7 @@ feature文件，也称为功能文件，有两个目的：文档和自动化测�
 
 - `scenarioScreenRecordTime` 
 
-  failScreenRecord为ture开启失败录屏时，录制屏幕的最大时长, 默认：120
+  failScreenRecord为ture开启失败录屏时，录制屏幕的最大时长, 默认：180
 
 - `failRerun` 
 
