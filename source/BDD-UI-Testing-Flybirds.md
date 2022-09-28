@@ -269,7 +269,8 @@ features/test/ios/en/everything.feature
 以“Android”为例
 1. 执行命令 `adb devices` , 检查设备列表中是否包含测试设备
 2. 检查`flybirds_config`中配置的`deviceId`和`packageName`是否正确
-2. 开始运行
+3. 如你选择手动安装测试包，需检查测试设备中，测试包是否已正确安装
+4. 开始运行
 ```
 cd {PATH_TO_PROJECT_FOLDER}
 flybirds run -P features/test/android
