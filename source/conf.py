@@ -64,3 +64,7 @@ html_theme_path = [sphinx_rtd_theme.get_html_theme_path()]
 html_static_path = ['_static']
 
 github_url = "https://github.com/ctripcorp/flybirds"
+
+rst_prolog = """
+:github_url: https://github.com/ctripcorp/flybirds
+"""
