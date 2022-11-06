@@ -63,6 +63,14 @@ html_theme_path = [sphinx_rtd_theme.get_html_theme_path()]
 # so a file named "default.css" will overwrite the builtin "default.css".
 html_static_path = ['_static']
 
+html_context = {
+    "display_github": True, # Integrate GitHub
+    "github_user": "ctripcorp", # Username
+    "github_repo": "flybirds", # Repo name
+    "github_version": "main", # Version
+    "conf_py_path": "", # Path in the checkout to the docs root
+}
+
 github_url = "https://github.com/ctripcorp/flybirds"
 
 rst_prolog = """
