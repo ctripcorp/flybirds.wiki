@@ -65,10 +65,7 @@ html_static_path = ['_static']
 
 html_context = {
     "display_github": True, # Integrate GitHub
-    "github_user": "ctripcorp", # Username
-    "github_repo": "flybirds", # Repo name
-    "github_version": "main", # Version
-    "conf_py_path": "", # Path in the checkout to the docs root
+    "github_url": "https://github.com/ctripcorp/flybirds",
 }
 
 github_url = "https://github.com/ctripcorp/flybirds"
