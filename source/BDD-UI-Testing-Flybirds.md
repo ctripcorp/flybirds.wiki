@@ -1849,5 +1849,4 @@ cp -R reports $WORKSPACE
 * 支持邮箱：flybirds_support@trip.com
 
 ## 技术交流
-![chat](images/wechat.png)
-
+<img src="./images/wechat.png" width = "200" height = "200" alt="图片名称" align=center />
