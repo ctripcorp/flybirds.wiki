@@ -1848,3 +1848,6 @@ cp -R reports $WORKSPACE
 * 欢迎在 GitHub [issues](https://github.com/ctripcorp/flybirds/issues) 和[Discussions](https://github.com/ctripcorp/flybirds/discussions)区提问
 * 支持邮箱：flybirds_support@trip.com
 
+## 技术交流
+![chat](images/wechat.png)
+
