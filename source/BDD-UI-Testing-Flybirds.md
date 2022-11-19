@@ -951,6 +951,7 @@ timeout 等待消失的超时时间 ，优先级：默认值 < flybirds_config.j
 **[选择器{, path=false, multiSelector=false, timeout=10}]向{上/下/左/右}屏幕滑动[滑动距离{, startX=0.5, startY=0.5, duration=null, readyTime=null}]**
 - 支持平台：Android、iOS、Web
 - 语义：在指定 选择器 的滑动容器内向指定 方向 滑动指定 距离
+- **注意：Android、iOS，是模拟手指滑动方向，举例：向上滑动，屏幕滚动轴向下，此时可以看到屏幕下方的内容**
 - timeout 查找“字符串”的超时时间，优先级：默认值 < flybirds_config.json中的“waitEleTimeout” < 语句中指定
 - startX: 在容器中滑动起始坐标的X轴的坐标值，<=1 代表百分比，>1代表像素点
 - startY: 在容器中滑动起始坐标的Y轴的坐标值，<=1 代表百分比，>1代表像素点
@@ -964,6 +965,7 @@ timeout 等待消失的超时时间 ，优先级：默认值 < flybirds_config.j
 ### 全屏向{上/下/左/右}滑动 []
 **全屏向{上/下/左/右}滑动[滑动距离{, startX=0.5, startY=0.5, duration=null, readyTime=null}]**
 - 支持平台：Android、iOS、Web
+- **注意：Android、iOS，是模拟手指滑动方向，举例：向上滑动，屏幕滚动轴向下，此时可以看到屏幕下方的内容**
 - 语义：以全屏为容器向指定 方向 滑动指定 距离
 - startX: 在全屏中滑动起始坐标的X轴的坐标值，<=1 代表百分比，>1代表像素点
 - startY: 在全屏中滑动起始坐标的Y轴的坐标值，<=1 代表百分比，>1代表像素点
