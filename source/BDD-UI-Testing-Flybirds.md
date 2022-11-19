@@ -575,23 +575,23 @@ feature文件，也称为功能文件，有两个目的：文档和自动化测�
 ```
 pscript/dsl/step/hook.py
 ```
-* **before_step(context, step), after_step(context, step)**
+* **before_step_extend(context, step), after_step_extend(context, step)**
 
   在每个步骤(step)之前和之后运行
 
-* **before_scenario(context, scenario), after_scenario(context, scenario)**
+* **before_scenario_extend(context, scenario), after_scenario_extend(context, scenario)**
 
   在每个场景(senario)之前和之后运行
 
-* **before_feature(context, feature), after_feature(context, feature)**
+* **before_feature_extend(context, feature), after_feature_extend(context, feature)**
 
   在每个功能文件(feature)之前和之后运行
 
-* **before_tag(context, tag), after_tag(context, tag)**
+* **before_tag_extend(context, tag), after_tag_extend(context, tag)**
 
   在用给定名称标记(tag)的部分之前和之后运行
 
-* **before_all(context), after_all(context)**
+* **before_all_extend(context), after_all_extend(context)**
 
   在所有执行之前和之后运行
 
