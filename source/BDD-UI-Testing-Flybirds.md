@@ -94,13 +94,6 @@ cd {your_python_path}/site-packages/airtest/core/android/static/adb/linux
 chmod +x adb
 ```
 
->**flybirds command not found** 解决办法 , 出现这个的原因一般有两个： 
->1. 安装未成功，执行 `pip3 show flybirds`检查
->2. 安装成功了，但是没有配置$PATH环境变量
->如果是第二个原因，此时 `echo $PATH` 查看 flybirds 的安装目录是否在PATH中，如果没有，
->在〜/ .bash_profile中中添加export PATH=$PATH:/usr/local/bin（假设安装目录为在/usr/local/bin）中然后source ~/.bash_profile使之生效。
-
-
 2. **使用脚手架创建项目**
 
 ```bash
@@ -1836,6 +1829,29 @@ cd {PATH_TO_PROJECT_FOLDER}
 flybirds run -P ./features/test/everything.feature
 cp -R reports $WORKSPACE
 ```
+
+## 常见问题
+>**flybirds command not found**
+
+出现这个的原因一般有两个： 
+- 安装未成功，执行 `pip3 show flybirds`检查
+- 安装成功了，但是没有配置$PATH环境变量
+如果是第二个原因，此时 `echo $PATH` 查看 flybirds 的安装目录是否在PATH中，如果没有， 
+- 在〜/ .bash_profile中中添加export PATH=$PATH:/usr/local/bin（假设安装目录为在/usr/local/bin）中然后source ~/.bash_profile使之生效。
+
+>**安装中提示当前python版本不支持**
+
+- 当前支持的python版本为>=3.7,<=3.9
+
+>**安装的flybirds版本不对**
+
+- 使用了pip数据源中的缓存版本导致，可添加参数，不使用缓存
+- `pip3 install flybirds --no-cache-dir`
+
+>**pip下载包过慢或总是失败**
+
+- pip默认会使用海外的镜像源，可尝试切换到国内的源
+- `pip3 install -U flybirds -i http://mirrors.aliyun.com/pypi/simple/ --trusted mirrors.aliyun.com`
 
 ## 发版计划
 我们将按照 SemVer 版本控制规范进行发版。逐步新增功能和代码优化，非常欢迎您加入到我们的共建计划中，在 GitHub 上提出您的宝贵建议，以及在使用时遇到的一切问题，我们也会对此每周进行一次小版本的迭代。您也可以在这里给我们精神支持，点上一颗 Star。
