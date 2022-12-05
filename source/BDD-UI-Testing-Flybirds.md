@@ -199,6 +199,20 @@ flybirds run --help
   #默认
   flybirds run --format=json
   ```
+  
+- **--report, -R   TEXT(可选)**
+
+​	指定生成报告的地址，不指定时默认为 report目录下随机生成的一个文件.
+
+示例：
+
+   ```bash
+  #mac 自定义生成报告地址
+  flybirds run --report report/curent/report.json
+
+  #windows 自定义生成报告地址
+  flybirds run --report report\curent\report.json
+  ```
 
 - **--define, -D   TEXT(可选)**
 
