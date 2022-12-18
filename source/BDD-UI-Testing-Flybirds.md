@@ -1404,6 +1404,9 @@ timeout 等待消失的超时时间 ，优先级：默认值 < flybirds_config.j
    - 支持正则表达式语法
 * ocr contain text[{selector}]，扫描包含[{selector}]的文案
    - 支持正则表达式语法
+* click ocr regional[{selector}] text[{param2}], 点击区域[{selector}]中扫描文案[{param2}]
+* ocr regional[{selector}] exist text[{param2}], 扫描区块[{selector}]中存在[{param2}]的文案
+* ocr regional[{selector}] contain text[{param2}], 扫描区块[{selector}]中包含[{param2}]的文案
 * change ocr lang [{param}]， 切换OCR语言[{param}]
 * exist image [{param}], 存在图像[{param}]
 * not exist image [{param}], 不存在图像[{param}]
@@ -1426,9 +1429,20 @@ OCR支持的语言
 ```json
 {
 "{original value}":"{replace value}",
-"输公":"输入"
+"原始值":"替换值"
 }
 ```
+
+**自动区块划分**
+
+解决屏幕中存在多个相同文案，导致识别错误的问题，对扫描结果进行区块划分，方便检查、操作指定区块内的文案。
+
+区域id和区域内文案，会展示在扫描结果图片中，多个文案以逗号分隔，如：0：机票,酒店，度假。
+
+获取扫描结果DSL： 全屏扫描  ，可在报告中获取到。
+
+示例如下：
+![regional_ocr](images/regional.png)
 
 ### 例子
 **OCR**
@@ -1441,6 +1455,8 @@ OCR支持的语言
      那么 页面扫描完成出现文字[机票]
      那么 扫描存在[酒店]的文案
      那么 扫描存在[旅游]的文案
+     那么 扫描区块[id=0]中存在[旅游地图]的文案
+     那么 扫描区块[id=3]中包含[接送机]的文案
      那么 扫描不存在[机票机票]的文案
      那么 向下扫描[热门城市]的文案
 
@@ -1449,6 +1465,7 @@ OCR支持的语言
      那么 页面扫描完成出现文字[机票]
      那么 点击扫描文案[机票]
      而且 等待[1]秒
+     那么 点击区域[id=1]中扫描文案[上海]
      那么 页面扫描完成出现文字[阿克苏]
      那么 点击扫描文案[阿克苏]
      而且 等待[1]秒
