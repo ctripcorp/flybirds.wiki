@@ -2027,6 +2027,35 @@ Flybirds的插件式设计模式，保留了良好的扩展，未来我们会开
 **内部增强包**
 
 对于团队内部通用的自定义功能，可以考虑创建一个extend package，Flybirds支持动态加载，package命名包含“-flybirds-plugin”即可。 携程机票内部，针对DevOps的各类工具，增强包中都进行了对接，安装后就可以使用。
+注意：扩展包是一个独立的pip包，包命名包含“-flybirds-plugin”即可，安装后 flybirds 就可以加载扩展包内容，具体pip包的制作方法可自行百度。
+下面是扩展包的基础目录结构例子
+
+```bash
+ 																
+├─ trip_flybirds_plugin
+|   ├─ core_apis                trip内部核心API处理
+|   ├─ dsl
+|   │    └─ step                Step 列表
+|   ├─ utils                    工具方法					
+```
+
+下面是一个在扩展包step目录中增加的一个自定义方法mock.py，用于获取内部mock数据，step中定义的方法可以在feature中直接调用
+
+```python
+from behave import step
+
+import trip_flybirds_plugin.core_apis.mock as mock_api
+from trip_flybirds_plugin.core_apis.get_client import get_client_id, get_client_id_domain
+import flybirds.utils.flybirds_log as logger
+
+@step('绑定MockSuite[{param1}]并开启Case[{param2}]')
+def bind_flight_mock_suite_with_cases(context, param1, param2):
+    client_id = get_client_id(context)
+    suite_id = int(param1.strip())
+    case_id_str_array = param2.strip().split(',')
+    case_id_array = [int(case_id) for case_id in case_id_str_array]
+    mock_api.bind_suite(client_id, suite_id, case_id_array)
+```
 
 
 ## 其他语种支持
