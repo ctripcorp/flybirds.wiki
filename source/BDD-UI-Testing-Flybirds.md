@@ -2034,7 +2034,7 @@ Flybirds的插件式设计模式，保留了良好的扩展，未来我们会开
 
 ```bash
  																
-├─ trip_flybirds_plugin
+├─ trip-flybirds-plugin
 |   ├─ core_apis                trip内部核心API处理
 |   ├─ dsl
 |   │    └─ step                Step 列表
