@@ -418,6 +418,35 @@ feature文件，也称为功能文件，有两个目的：文档和自动化测�
 
 ​		请求拦截时，终止路由的域名列表。如："abortDomainList": ["google.com"]。仅在`requestInterception=true`时有效。
 
+- `emulatedDevice`
+  
+  模拟设备的名称，如："emulatedDevice": "iPhone 6"。仅在`platform=web`时有效。默认为："emulatedDevice": null。
+  支持模拟的设备列表：https://github.com/microsoft/playwright/blob/main/packages/playwright-core/src/server/deviceDescriptorsSource.json
+
+- `userAgent`
+  
+  浏览器的网络代理，默认为null
+
+- `width` 
+
+  浏览器的宽度，仅在`platform=web`时有效。如："width": "1080"。默认为：null
+
+- `height`
+
+  浏览器的高度，仅在`platform=web`时有效。如："height": "1920"。默认为：null
+
+- `locale`
+
+  浏览器的语言，仅在`platform=web`时有效。如："locale": "de-DE"。默认为：null
+
+- `timezone`
+
+  浏览器的时区，仅在`platform=web`时有效。如："timezone": "Europe/Berlin"。默认为：null
+
+- `geolocation`
+
+    浏览器的地理位置，仅在`platform=web`时有效。如："geolocation": ""longitude": 41.890221, "latitude": 12.492348"。默认为：null
+
 - `beforeRunPage` 
 
   在开始测试前对app的行为配置，默认时“restartApp”保证测试时页面处于大首页，还有startApp(启动app)，stopApp(关闭app)、None(无任何操作), 默认："restartApp"
@@ -1178,6 +1207,55 @@ timeout 等待消失的超时时间 ，优先级：默认值 < flybirds_config.j
 - `head.cid` 为服务`getRecommendHotelList` 请求体的具体节点路径。与文件进行报文比对时，该节点会被忽略。
 - `regex: root\\['head'\\]\\['extension'\\]\\[\\d+\\]\\['value'\\]`  是一个正则表达式。 `getRecommendHotelList` 请求体中所有匹配该路径的节点在比对时都将被忽略。
      🧨  **注意：** 配置正则表达式时，请在字符串前用`regex:`进行标注申明。
+
+### 设置cookie 名称[] 值[] 网址[]
+**设置浏览器cookie**
+- 支持平台：Web
+- 语义：设置浏览器cookie
+```js
+设置cookie 名称[str] 值[str] 网址[str]
+```
+
+### 切换目标页面标题[{title}]链接[{url}]
+**设置浏览器tab**
+- 支持平台：Web
+- 语义：设置浏览器tab
+```js
+切换目标页面标题[{title}]链接[{url}]
+```
+
+### 执行js[{param}]
+**执行js**
+- 支持平台：Web
+- 语义：执行js
+```js
+执行js[{param}]
+```
+
+### 对比目标元素的链接[{target_url}]与文本内容[{target_ele}]和比较元素的链接[{compared_url}]与文本匹配内容[{compared_ele}]
+**dom元素文本对比**
+- 支持平台：Web
+- 语义：dom元素文本对比
+```js
+对比目标元素的链接[{target_url}]与文本内容[{target_ele}]和比较元素的链接[{compared_url}]与文本匹配内容[{compared_ele}]
+```
+
+### 对比目标图片[{target_picture_path}]和比较图片[{compared_picture_path}]
+**图像对比**
+- 支持平台：Web
+- 语义：图像对比
+```js
+对比目标图片[{target_picture_path}]和比较图片[{compared_picture_path}]
+```
+
+### 鼠标悬浮[{selector}]
+**鼠标悬浮**
+- 支持平台：Web
+- 语义：对指定元素做悬浮操作
+```js
+悬浮[{selector}]
+```
+
 
 ## Android端例子
 使用cli脚手架创建项目后，可在目录`{your project}/features/test/android/`中找到以下例子
@@ -2123,4 +2201,4 @@ cp -R reports $WORKSPACE
 * 支持邮箱：flybirds_support@trip.com
 
 ## 技术交流
-![lang](images/wechat16.png)
+![lang](images/wechat17.png)
