@@ -2201,4 +2201,4 @@ cp -R reports $WORKSPACE
 * 支持邮箱：flybirds_support@trip.com
 
 ## 技术交流
-![lang](images/wechat20.png)
+![lang](images/wechat21.png)
